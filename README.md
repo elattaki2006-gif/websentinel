@@ -40,7 +40,7 @@ Scan en cours :
 Il faut Python 3.10 ou plus.
 
 ```bash
-git clone https://github.com/<ton-compte>/websentinel.git
+git clone https://github.com/elattaki2006/websentinel.git
 cd websentinel
 python -m venv .venv
 
