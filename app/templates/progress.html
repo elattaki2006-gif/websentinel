@@ -2,7 +2,7 @@
 {% block title %}Scan en cours - WebSentinel{% endblock %}
 {% block page_title %}Scan en cours{% endblock %}
 {% block content %}
-<div data-progress data-status-url="{{ url_for('main.api_status', scan_id=scan.id) }}" data-status="{{ scan.status }}">
+<div data-progress data-status-url="{{ url_for('main.api_status', scan_id=scan.id) }}" data-status="{{ 'replay' if static_demo else scan.status }}">
 
   <section class="card">
     <div class="card-body">

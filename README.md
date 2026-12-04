@@ -6,6 +6,10 @@ L'idée : on donne l'URL d'un site et l'outil cherche les problèmes de sécurit
 
 Le scan est **passif** : l'outil ne fait aucune attaque (pas d'injection SQL, pas de brute force), il lit seulement ce que le serveur renvoie.
 
+Démo : [elattaki2006-gif.github.io/websentinel](https://elattaki2006-gif.github.io/websentinel/)
+
+La démo est une version statique : les rapports viennent de vrais scans du site vulnérable fourni dans `demo/`, mais pour scanner un autre site il faut installer le projet (voir plus bas).
+
 ![Tableau de bord](docs/screenshots/accueil.png)
 
 ## Fonctionnalités
@@ -40,7 +44,7 @@ Scan en cours :
 Il faut Python 3.10 ou plus.
 
 ```bash
-git clone https://github.com/elattaki2006/websentinel.git
+git clone https://github.com/elattaki2006-gif/websentinel.git
 cd websentinel
 python -m venv .venv
 
@@ -120,6 +124,8 @@ app/
   templates/        pages HTML (Jinja2)
   static/           CSS et JS
 demo/               site vulnérable pour les tests
+docs/               démo statique (GitHub Pages) + doc
+scripts/            build_demo.py : génère la démo statique
 tests/              tests pytest
 scan_cli.py         version ligne de commande
 run.py              lancement du site
@@ -137,6 +143,16 @@ Comme c'est un outil de sécurité, j'ai fait en sorte qu'il soit lui-même séc
 - 5 scans maximum par minute et par IP
 - requêtes SQL paramétrées
 - les valeurs des cookies ne sont pas enregistrées et les secrets trouvés sont masqués dans les rapports
+
+## Démo GitHub Pages
+
+GitHub Pages ne peut pas faire tourner du Python, donc la démo en ligne est une copie statique du site. Elle est générée par :
+
+```bash
+python scripts/build_demo.py
+```
+
+Le script lance le site vulnérable et WebSentinel en local, fait de vrais scans, puis enregistre les pages dans `docs/`. Le bouton « Lancer le scan » de la démo rejoue le scan enregistré. GitHub Pages publie le dossier `docs/` de la branche `main`.
 
 ## Tests
 

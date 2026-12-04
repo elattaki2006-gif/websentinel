@@ -39,39 +39,44 @@
   }
 
   // ---- page de progression : on interroge l'API toutes les 700 ms
+  function renderProgress(box, data) {
+    var bar = $("[data-bar]", box);
+    if (bar) bar.style.width = data.percent + "%";
+    var wrap = $("[data-bar-wrap]", box);
+    if (wrap) wrap.setAttribute("aria-valuenow", data.percent);
+    var pct = $("[data-percent]", box);
+    if (pct) pct.textContent = data.percent + " %";
+
+    (data.steps || []).forEach(function (step) {
+      var row = $('[data-step="' + step.id + '"]', box);
+      if (!row) return;
+      var label = $("[data-status-label]", row);
+      label.className = "status status-" + step.status;
+      label.textContent = STATUS_LABELS[step.status] || step.status;
+      var count = $("[data-count]", row);
+      if (step.status === "done" && step.count !== null && step.count !== undefined) {
+        count.textContent = step.count === 0 ? "aucune alerte" : step.count + " alerte" + (step.count > 1 ? "s" : "");
+      } else if (step.status === "skipped") {
+        count.textContent = "ignoré";
+      }
+    });
+
+    var log = $("[data-log]", box);
+    if (log && data.log && data.log.length) {
+      log.textContent = data.log.map(function (l) { return "[" + l.time + "] " + l.message; }).join("\n");
+      log.scrollTop = log.scrollHeight;
+    }
+  }
+
+  // utilise aussi par demo.js (demo statique)
+  window.WebSentinel = { renderProgress: renderProgress };
+
   function initProgress() {
     var box = $("[data-progress]");
     if (!box || box.getAttribute("data-status") !== "running") return;
 
     var url = box.getAttribute("data-status-url");
     var errors = 0;
-
-    function update(data) {
-      var bar = $("[data-bar]", box);
-      if (bar) bar.style.width = data.percent + "%";
-      var wrap = $("[data-bar-wrap]", box);
-      if (wrap) wrap.setAttribute("aria-valuenow", data.percent);
-      var pct = $("[data-percent]", box);
-      if (pct) pct.textContent = data.percent + " %";
-
-      (data.steps || []).forEach(function (step) {
-        var row = $('[data-step="' + step.id + '"]', box);
-        if (!row) return;
-        var label = $("[data-status-label]", row);
-        label.className = "status status-" + step.status;
-        label.textContent = STATUS_LABELS[step.status] || step.status;
-        var count = $("[data-count]", row);
-        if (step.status === "done" && step.count !== null) {
-          count.textContent = step.count === 0 ? "aucune alerte" : step.count + " alerte" + (step.count > 1 ? "s" : "");
-        }
-      });
-
-      var log = $("[data-log]", box);
-      if (log && data.log && data.log.length) {
-        log.textContent = data.log.map(function (l) { return "[" + l.time + "] " + l.message; }).join("\n");
-        log.scrollTop = log.scrollHeight;
-      }
-    }
 
     function fail(msg) {
       $("[data-error-message]", box).textContent = msg;
@@ -86,7 +91,7 @@
         })
         .then(function (data) {
           errors = 0;
-          update(data);
+          renderProgress(box, data);
           if (data.status === "done") {
             setTimeout(function () { location.href = data.report_url; }, 400);
           } else if (data.status === "error") {

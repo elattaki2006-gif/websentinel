@@ -1,0 +1,530 @@
+{
+  "version": "1.0",
+  "target": {
+    "input": "http://127.0.0.1:5000",
+    "url": "http://127.0.0.1:5000/",
+    "final_url": "http://127.0.0.1:5000/",
+    "host": "127.0.0.1",
+    "ips": [
+      "127.0.0.1"
+    ]
+  },
+  "profile": "full",
+  "started_at": "2026-12-04T10:57:33+00:00",
+  "finished_at": "2026-12-04T10:57:33+00:00",
+  "duration": 0.11,
+  "score": {
+    "value": 85,
+    "grade": "B",
+    "label": "Bon",
+    "penalty": 15,
+    "capped_by": "high"
+  },
+  "counts": {
+    "critical": 0,
+    "high": 1,
+    "medium": 0,
+    "low": 0,
+    "info": 0,
+    "passed": 19,
+    "problems": 1
+  },
+  "categories": [
+    {
+      "id": "tls",
+      "label": "HTTPS et certificat",
+      "passed": 0,
+      "failed": 1,
+      "worst": "high",
+      "skipped": false
+    },
+    {
+      "id": "headers",
+      "label": "En-têtes de sécurité",
+      "passed": 6,
+      "failed": 0,
+      "worst": null,
+      "skipped": false
+    },
+    {
+      "id": "cookies",
+      "label": "Cookies",
+      "passed": 2,
+      "failed": 0,
+      "worst": null,
+      "skipped": false
+    },
+    {
+      "id": "disclosure",
+      "label": "Fuites d'informations",
+      "passed": 3,
+      "failed": 0,
+      "worst": null,
+      "skipped": false
+    },
+    {
+      "id": "content",
+      "label": "Contenu de la page",
+      "passed": 2,
+      "failed": 0,
+      "worst": null,
+      "skipped": false
+    },
+    {
+      "id": "cors",
+      "label": "Politique CORS",
+      "passed": 1,
+      "failed": 0,
+      "worst": null,
+      "skipped": false
+    },
+    {
+      "id": "methods",
+      "label": "Méthodes HTTP",
+      "passed": 2,
+      "failed": 0,
+      "worst": null,
+      "skipped": false
+    },
+    {
+      "id": "files",
+      "label": "Fichiers sensibles",
+      "passed": 3,
+      "failed": 0,
+      "worst": null,
+      "skipped": false
+    },
+    {
+      "id": "dns",
+      "label": "DNS et e-mail",
+      "passed": 0,
+      "failed": 0,
+      "worst": null,
+      "skipped": true
+    }
+  ],
+  "findings": [
+    {
+      "check_id": "tls.no_https",
+      "title": "Aucun chiffrement HTTPS",
+      "category": "tls",
+      "severity": "high",
+      "passed": false,
+      "description": "Le site n'est disponible qu'en HTTP : aucune donnée échangée n'est chiffrée.",
+      "impact": "Identifiants, cookies et formulaires circulent en clair. Les navigateurs affichent le site comme « Non sécurisé ».",
+      "recommendation": "Installer un certificat TLS (gratuit avec Let's Encrypt et certbot), puis rediriger HTTP vers HTTPS.",
+      "evidence": "Connexion HTTPS impossible sur https://127.0.0.1/",
+      "fix": "sudo certbot --nginx -d exemple.fr -d www.exemple.fr",
+      "owasp": "A02:2021 Cryptographic Failures",
+      "references": [
+        "https://cheatsheetseries.owasp.org/cheatsheets/Transport_Layer_Security_Cheat_Sheet.html",
+        "https://ssl-config.mozilla.org/",
+        "https://letsencrypt.org/fr/getting-started/"
+      ],
+      "severity_label": "Élevée",
+      "category_label": "HTTPS et certificat"
+    }
+  ],
+  "passed": [
+    {
+      "check_id": "content.csrf",
+      "title": "Jetons anti-CSRF présents dans les formulaires",
+      "category": "content",
+      "severity": "info",
+      "passed": true,
+      "description": "",
+      "impact": "",
+      "recommendation": "",
+      "evidence": "",
+      "fix": "",
+      "owasp": "",
+      "references": [],
+      "severity_label": "Conforme",
+      "category_label": "Contenu de la page"
+    },
+    {
+      "check_id": "content.secrets",
+      "title": "Aucun secret détecté dans le code source",
+      "category": "content",
+      "severity": "info",
+      "passed": true,
+      "description": "Recherche de clés d'API, jetons et mots de passe codés en dur.",
+      "impact": "",
+      "recommendation": "",
+      "evidence": "",
+      "fix": "",
+      "owasp": "",
+      "references": [],
+      "severity_label": "Conforme",
+      "category_label": "Contenu de la page"
+    },
+    {
+      "check_id": "cookies.httponly",
+      "title": "Cookies de session protégés par HttpOnly",
+      "category": "cookies",
+      "severity": "info",
+      "passed": true,
+      "description": "",
+      "impact": "",
+      "recommendation": "",
+      "evidence": "",
+      "fix": "",
+      "owasp": "",
+      "references": [],
+      "severity_label": "Conforme",
+      "category_label": "Cookies"
+    },
+    {
+      "check_id": "cookies.samesite",
+      "title": "Attribut SameSite défini sur tous les cookies",
+      "category": "cookies",
+      "severity": "info",
+      "passed": true,
+      "description": "",
+      "impact": "",
+      "recommendation": "",
+      "evidence": "",
+      "fix": "",
+      "owasp": "",
+      "references": [],
+      "severity_label": "Conforme",
+      "category_label": "Cookies"
+    },
+    {
+      "check_id": "cors.policy",
+      "title": "Politique CORS restrictive",
+      "category": "cors",
+      "severity": "info",
+      "passed": true,
+      "description": "Une origine inconnue n'est pas autorisée à lire les réponses du site.",
+      "impact": "",
+      "recommendation": "",
+      "evidence": "",
+      "fix": "",
+      "owasp": "",
+      "references": [],
+      "severity_label": "Conforme",
+      "category_label": "Politique CORS"
+    },
+    {
+      "check_id": "disclosure.server",
+      "title": "Version du serveur masquée",
+      "category": "disclosure",
+      "severity": "info",
+      "passed": true,
+      "description": "En-tête Server : WebSentinel ",
+      "impact": "",
+      "recommendation": "",
+      "evidence": "",
+      "fix": "",
+      "owasp": "",
+      "references": [],
+      "severity_label": "Conforme",
+      "category_label": "Fuites d'informations"
+    },
+    {
+      "check_id": "disclosure.tech_headers",
+      "title": "Aucun en-tête ne révèle la technologie utilisée",
+      "category": "disclosure",
+      "severity": "info",
+      "passed": true,
+      "description": "X-Powered-By, X-AspNet-Version et équivalents sont absents.",
+      "impact": "",
+      "recommendation": "",
+      "evidence": "",
+      "fix": "",
+      "owasp": "",
+      "references": [],
+      "severity_label": "Conforme",
+      "category_label": "Fuites d'informations"
+    },
+    {
+      "check_id": "disclosure.debug",
+      "title": "Pas de message d'erreur technique",
+      "category": "disclosure",
+      "severity": "info",
+      "passed": true,
+      "description": "La page d'accueil et une page inexistante ne révèlent aucune trace d'erreur.",
+      "impact": "",
+      "recommendation": "",
+      "evidence": "",
+      "fix": "",
+      "owasp": "",
+      "references": [],
+      "severity_label": "Conforme",
+      "category_label": "Fuites d'informations"
+    },
+    {
+      "check_id": "files.sensitive",
+      "title": "Aucun fichier sensible exposé",
+      "category": "files",
+      "severity": "info",
+      "passed": true,
+      "description": "19 emplacements courants testés (.git, .env, sauvegardes, phpinfo...).",
+      "impact": "",
+      "recommendation": "",
+      "evidence": "",
+      "fix": "",
+      "owasp": "",
+      "references": [],
+      "severity_label": "Conforme",
+      "category_label": "Fichiers sensibles"
+    },
+    {
+      "check_id": "files.listing",
+      "title": "Listage des répertoires désactivé",
+      "category": "files",
+      "severity": "info",
+      "passed": true,
+      "description": "6 dossiers courants testés.",
+      "impact": "",
+      "recommendation": "",
+      "evidence": "",
+      "fix": "",
+      "owasp": "",
+      "references": [],
+      "severity_label": "Conforme",
+      "category_label": "Fichiers sensibles"
+    },
+    {
+      "check_id": "files.security_txt",
+      "title": "Fichier security.txt présent",
+      "category": "files",
+      "severity": "info",
+      "passed": true,
+      "description": "Les chercheurs savent comment signaler une faille.",
+      "impact": "",
+      "recommendation": "",
+      "evidence": "",
+      "fix": "",
+      "owasp": "",
+      "references": [],
+      "severity_label": "Conforme",
+      "category_label": "Fichiers sensibles"
+    },
+    {
+      "check_id": "headers.csp",
+      "title": "Content Security Policy restrictive",
+      "category": "headers",
+      "severity": "info",
+      "passed": true,
+      "description": "Les sources de scripts sont limitées.",
+      "impact": "",
+      "recommendation": "",
+      "evidence": "default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data:; font-src 'self'; connect-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'; frame-ancestors 'none'",
+      "fix": "",
+      "owasp": "",
+      "references": [],
+      "severity_label": "Conforme",
+      "category_label": "En-têtes de sécurité"
+    },
+    {
+      "check_id": "headers.clickjacking",
+      "title": "Protection contre le clickjacking",
+      "category": "headers",
+      "severity": "info",
+      "passed": true,
+      "description": "La directive CSP frame-ancestors contrôle l'intégration du site dans des cadres.",
+      "impact": "",
+      "recommendation": "",
+      "evidence": "frame-ancestors 'none'",
+      "fix": "",
+      "owasp": "",
+      "references": [],
+      "severity_label": "Conforme",
+      "category_label": "En-têtes de sécurité"
+    },
+    {
+      "check_id": "headers.nosniff",
+      "title": "Détection de type MIME désactivée",
+      "category": "headers",
+      "severity": "info",
+      "passed": true,
+      "description": "X-Content-Type-Options vaut nosniff.",
+      "impact": "",
+      "recommendation": "",
+      "evidence": "",
+      "fix": "",
+      "owasp": "",
+      "references": [],
+      "severity_label": "Conforme",
+      "category_label": "En-têtes de sécurité"
+    },
+    {
+      "check_id": "headers.referrer",
+      "title": "Politique de référent définie",
+      "category": "headers",
+      "severity": "info",
+      "passed": true,
+      "description": "Referrer-Policy : strict-origin-when-cross-origin.",
+      "impact": "",
+      "recommendation": "",
+      "evidence": "",
+      "fix": "",
+      "owasp": "",
+      "references": [],
+      "severity_label": "Conforme",
+      "category_label": "En-têtes de sécurité"
+    },
+    {
+      "check_id": "headers.permissions",
+      "title": "Permissions-Policy définie",
+      "category": "headers",
+      "severity": "info",
+      "passed": true,
+      "description": "Les API sensibles du navigateur sont encadrées.",
+      "impact": "",
+      "recommendation": "",
+      "evidence": "camera=(), microphone=(), geolocation=(), payment=()",
+      "fix": "",
+      "owasp": "",
+      "references": [],
+      "severity_label": "Conforme",
+      "category_label": "En-têtes de sécurité"
+    },
+    {
+      "check_id": "headers.coop",
+      "title": "Isolation de la fenêtre (COOP)",
+      "category": "headers",
+      "severity": "info",
+      "passed": true,
+      "description": "Cross-Origin-Opener-Policy : same-origin.",
+      "impact": "",
+      "recommendation": "",
+      "evidence": "",
+      "fix": "",
+      "owasp": "",
+      "references": [],
+      "severity_label": "Conforme",
+      "category_label": "En-têtes de sécurité"
+    },
+    {
+      "check_id": "methods.allow",
+      "title": "Aucune méthode HTTP risquée annoncée",
+      "category": "methods",
+      "severity": "info",
+      "passed": true,
+      "description": "Méthodes annoncées : GET, HEAD, OPTIONS.",
+      "impact": "",
+      "recommendation": "",
+      "evidence": "",
+      "fix": "",
+      "owasp": "",
+      "references": [],
+      "severity_label": "Conforme",
+      "category_label": "Méthodes HTTP"
+    },
+    {
+      "check_id": "methods.trace",
+      "title": "Méthode TRACE désactivée",
+      "category": "methods",
+      "severity": "info",
+      "passed": true,
+      "description": "TRACE renvoie HTTP 405.",
+      "impact": "",
+      "recommendation": "",
+      "evidence": "",
+      "fix": "",
+      "owasp": "",
+      "references": [],
+      "severity_label": "Conforme",
+      "category_label": "Méthodes HTTP"
+    }
+  ],
+  "skipped": [
+    {
+      "id": "dns",
+      "label": "DNS et sécurité des e-mails",
+      "reason": "la cible est une adresse IP, sans nom de domaine"
+    }
+  ],
+  "info": {
+    "status": 200,
+    "response_time_ms": 14,
+    "tls_verified": true,
+    "redirects": [],
+    "headers": [
+      [
+        "Server",
+        "WebSentinel "
+      ],
+      [
+        "Date",
+        "Fri, 04 Dec 2026 10:57:33 GMT"
+      ],
+      [
+        "Content-Type",
+        "text/html; charset=utf-8"
+      ],
+      [
+        "Content-Length",
+        "4908"
+      ],
+      [
+        "Content-Security-Policy",
+        "default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data:; font-src 'self'; connect-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'; frame-ancestors 'none'"
+      ],
+      [
+        "X-Content-Type-Options",
+        "nosniff"
+      ],
+      [
+        "X-Frame-Options",
+        "DENY"
+      ],
+      [
+        "Referrer-Policy",
+        "strict-origin-when-cross-origin"
+      ],
+      [
+        "Permissions-Policy",
+        "camera=(), microphone=(), geolocation=(), payment=()"
+      ],
+      [
+        "Cross-Origin-Opener-Policy",
+        "same-origin"
+      ],
+      [
+        "Vary",
+        "Cookie"
+      ],
+      [
+        "Set-Cookie",
+        "ws_session=eyJfY3NyZiI6ImVNMlEzSFNBaWpZWXF6NXZuNll0eXVoOGN6MG82RE9ad041dlNjeXlKVFUifQ.axKcnQ.xAR-6XX5z2X8E34A9xJhwT08NZg; HttpOnly; Path=/; SameSite=Lax"
+      ],
+      [
+        "Connection",
+        "close"
+      ]
+    ],
+    "security_headers": [
+      "content-security-policy",
+      "cross-origin-opener-policy",
+      "permissions-policy",
+      "referrer-policy",
+      "strict-transport-security",
+      "x-content-type-options",
+      "x-frame-options"
+    ],
+    "tls": null,
+    "technologies": [
+      {
+        "name": "WebSentinel ",
+        "source": "en-tête Server"
+      }
+    ],
+    "cookies": [
+      {
+        "name": "ws_session",
+        "secure": false,
+        "httponly": true,
+        "samesite": "Lax"
+      }
+    ],
+    "allowed_methods": [
+      "GET",
+      "HEAD",
+      "OPTIONS"
+    ]
+  }
+}

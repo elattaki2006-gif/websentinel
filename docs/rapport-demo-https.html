@@ -1,0 +1,1364 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Résultat 127.0.0.1:8443 (F) - WebSentinel</title>
+  <link rel="icon" href="static/img/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="static/css/style.css">
+  <script src="static/js/app.js" defer></script>
+  <script src="static/js/demo.js" defer></script>
+</head>
+<body>
+
+<div class="layout">
+  <aside class="sidebar">
+    <a class="logo" href="index.html">
+      <img src="static/img/logo.svg" alt="" width="30" height="30">
+      <span class="logo-name">WebSentinel</span>
+      <span class="logo-version">v1.0</span>
+    </a>
+
+    <nav class="menu">
+      <a href="index.html" class="menu-item">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="7" height="9" rx="1"/><rect x="14" y="3" width="7" height="5" rx="1"/><rect x="14" y="12" width="7" height="9" rx="1"/><rect x="3" y="16" width="7" height="5" rx="1"/></svg>
+        Tableau de bord
+      </a>
+      <a href="historique.html" class="menu-item active">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>
+        Historique
+      </a>
+      <a href="documentation.html" class="menu-item">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 4h10l4 4v12H5z"/><path d="M9 12h6M9 16h6"/></svg>
+        Documentation
+      </a>
+    </nav>
+
+    <div class="sidebar-foot">
+      Projet de licence (cybersécurité)<br>
+      Anass Elattaki<br>
+      FST Marrakech, 2026
+    </div>
+  </aside>
+
+  <div class="main">
+    <header class="topbar">
+      <div class="topbar-title"><a href="historique.html" class="crumb">Historique</a> / Résultat du scan</div>
+      
+      <span class="tag tag-blue">Démo</span>
+      
+    </header>
+    
+    <div class="demo-banner">
+      Version de démo hébergée sur GitHub Pages : les rapports viennent de vrais scans, mais le scanner a besoin
+      d'un serveur Python pour tourner. Pour l'utiliser sur un vrai site, voir le <a href="https://github.com/elattaki2006-gif/websentinel">code source</a>.
+    </div>
+    
+
+    <main class="content" id="contenu">
+      
+        
+      
+      
+
+<section class="card">
+  <div class="card-body report-top">
+    <div>
+      <div class="url-big">https://127.0.0.1:8443/</div>
+      <div class="meta">
+        <span>Date : <b>04/12/2026 à 10:57</b></span>
+        <span>Durée : <b>5,2 s</b></span>
+        <span>Type : <b>complet</b></span>
+        <span>IP : <b class="mono">127.0.0.1</b></span>
+      </div>
+    </div>
+    <div class="actions no-print">
+      <a class="btn" href="rapport-demo-https.json">Export JSON</a>
+      <button type="button" class="btn" data-print>Imprimer / PDF</button>
+      <a class="btn btn-primary" href="index.html">Relancer</a>
+    </div>
+  </div>
+</section>
+
+<div class="stats-row">
+  <div class="stat stat-grade">
+    <span class="grade-box grade-f">F</span>
+    <div>
+      <span class="stat-label">Note</span>
+      <span class="stat-sub">Critique</span>
+    </div>
+  </div>
+  <div class="stat">
+    <span class="stat-label">Score</span>
+    <span class="stat-value">0<small>/100</small></span>
+    <span class="mini-bar"><span class="grade-f-bg" data-width="0"></span></span>
+    
+  </div>
+  <div class="stat">
+    <span class="stat-label">Alertes</span>
+    <span class="stat-value">35</span>
+    <span class="stat-sub">5 critique(s), 3 élevée(s)</span>
+  </div>
+  <div class="stat">
+    <span class="stat-label">Contrôles OK</span>
+    <span class="stat-value text-green">3</span>
+    <span class="stat-sub">sur 38 contrôles</span>
+  </div>
+</div>
+
+
+
+<div class="grid grid-half">
+  <section class="card">
+    <div class="card-head"><h2>Alertes par gravité</h2></div>
+    <div class="card-body">
+      
+      <table class="bars">
+        
+        <tr>
+          <td class="bars-label"><span class="tag tag-critical">Critique</span></td>
+          <td class="bars-track"><span class="bars-fill fill-critical" data-width="41.7"></span></td>
+          <td class="bars-count">5</td>
+        </tr>
+        
+        <tr>
+          <td class="bars-label"><span class="tag tag-high">Élevée</span></td>
+          <td class="bars-track"><span class="bars-fill fill-high" data-width="25.0"></span></td>
+          <td class="bars-count">3</td>
+        </tr>
+        
+        <tr>
+          <td class="bars-label"><span class="tag tag-medium">Moyenne</span></td>
+          <td class="bars-track"><span class="bars-fill fill-medium" data-width="100.0"></span></td>
+          <td class="bars-count">12</td>
+        </tr>
+        
+        <tr>
+          <td class="bars-label"><span class="tag tag-low">Faible</span></td>
+          <td class="bars-track"><span class="bars-fill fill-low" data-width="83.3"></span></td>
+          <td class="bars-count">10</td>
+        </tr>
+        
+        <tr>
+          <td class="bars-label"><span class="tag tag-info">Information</span></td>
+          <td class="bars-track"><span class="bars-fill fill-info" data-width="41.7"></span></td>
+          <td class="bars-count">5</td>
+        </tr>
+        
+      </table>
+    </div>
+  </section>
+
+  <section class="card">
+    <div class="card-head"><h2>Résultats par module</h2></div>
+    <table class="table table-sm">
+      <thead><tr><th>Module</th><th class="right">OK</th><th class="right">Alertes</th><th>Max</th></tr></thead>
+      <tbody>
+        
+        <tr>
+          <td>HTTPS et certificat</td>
+          
+          <td class="right">2</td>
+          <td class="right">1</td>
+          <td><span class="tag tag-high">Élevée</span></td>
+          
+        </tr>
+        
+        <tr>
+          <td>En-têtes de sécurité</td>
+          
+          <td class="right">0</td>
+          <td class="right">7</td>
+          <td><span class="tag tag-medium">Moyenne</span></td>
+          
+        </tr>
+        
+        <tr>
+          <td>Cookies</td>
+          
+          <td class="right">0</td>
+          <td class="right">3</td>
+          <td><span class="tag tag-high">Élevée</span></td>
+          
+        </tr>
+        
+        <tr>
+          <td>Fuites d&#39;informations</td>
+          
+          <td class="right">0</td>
+          <td class="right">4</td>
+          <td><span class="tag tag-medium">Moyenne</span></td>
+          
+        </tr>
+        
+        <tr>
+          <td>Contenu de la page</td>
+          
+          <td class="right">1</td>
+          <td class="right">8</td>
+          <td><span class="tag tag-high">Élevée</span></td>
+          
+        </tr>
+        
+        <tr>
+          <td>Politique CORS</td>
+          
+          <td class="right">0</td>
+          <td class="right">1</td>
+          <td><span class="tag tag-critical">Critique</span></td>
+          
+        </tr>
+        
+        <tr>
+          <td>Méthodes HTTP</td>
+          
+          <td class="right">0</td>
+          <td class="right">2</td>
+          <td><span class="tag tag-medium">Moyenne</span></td>
+          
+        </tr>
+        
+        <tr>
+          <td>Fichiers sensibles</td>
+          
+          <td class="right">0</td>
+          <td class="right">9</td>
+          <td><span class="tag tag-critical">Critique</span></td>
+          
+        </tr>
+        
+        <tr>
+          <td>DNS et e-mail</td>
+          
+          <td class="right hint" colspan="3">non exécuté</td>
+          
+        </tr>
+        
+      </tbody>
+    </table>
+  </section>
+</div>
+
+<section class="card">
+  <div class="tabs no-print" role="tablist">
+    <button type="button" role="tab" class="tab active" data-tab="alertes" aria-selected="true">Alertes <span class="count">35</span></button>
+    <button type="button" role="tab" class="tab" data-tab="ok" aria-selected="false">Contrôles OK <span class="count">3</span></button>
+    <button type="button" role="tab" class="tab" data-tab="infos" aria-selected="false">Infos techniques</button>
+    <button type="button" role="tab" class="tab" data-tab="entetes" aria-selected="false">En-têtes HTTP <span class="count">7</span></button>
+  </div>
+
+  <div class="tab-panel" data-panel="alertes">
+    <h2 class="print-only">Alertes</h2>
+    
+    <div class="alert alert-info">
+      Modules non exécutés :
+      DNS et sécurité des e-mails (la cible est une adresse IP, sans nom de domaine).
+    </div>
+    
+
+    
+    <div class="toolbar no-print">
+      <label>Gravité :
+        <select class="select" data-filter>
+          <option value="all">Toutes (35)</option>
+          <option value="critical">Critique (5)</option><option value="high">Élevée (3)</option><option value="medium">Moyenne (12)</option><option value="low">Faible (10)</option><option value="info">Information (5)</option>
+        </select>
+      </label>
+      <button type="button" class="link-btn" data-toggle-all>Tout déplier</button>
+    </div>
+
+    <div class="alerts-list">
+      
+      <details class="finding" data-severity="critical">
+        <summary>
+          <span class="tag tag-critical">Critique</span>
+          <span class="finding-title">Politique CORS dangereuse</span>
+          <span class="finding-module">Politique CORS</span>
+        </summary>
+        <div class="finding-body">
+          <p>Lors d&#39;une requête provenant de « https://origine-test.websentinel.invalid », le serveur renvoie l&#39;origine reçue et autorise les cookies (Access-Control-Allow-Credentials: true).</p>
+          <p><b>Risque :</b> Un site malveillant visité par un utilisateur connecté peut lire les réponses de ce site en son nom (données personnelles, jetons CSRF, informations de compte).</p>
+          <p><b>Solution :</b> Comparer l&#39;origine à une liste blanche stricte ; ne jamais refléter l&#39;en-tête Origin tel quel ni accepter « null » avec les cookies.</p>
+          
+          <div class="block-title">Preuve</div>
+          <pre class="code">Origin: https://origine-test.websentinel.invalid
+Access-Control-Allow-Origin: https://origine-test.websentinel.invalid
+Access-Control-Allow-Credentials: true</pre>
+          
+          
+          <div class="block-title">Exemple de correction <button type="button" class="link-btn no-print" data-copy>copier</button></div>
+          <pre class="code"># N&#39;autoriser qu&#39;une liste fixe d&#39;origines connues (exemple Nginx)
+map $http_origin $cors_origin {
+    default &#34;&#34;;
+    &#34;https://app.exemple.fr&#34; $http_origin;
+}
+add_header Access-Control-Allow-Origin $cors_origin always;
+add_header Vary Origin always;</pre>
+          
+          <div class="finding-refs">
+            <span class="tag tag-owasp">A01:2021 Broken Access Control</span>
+            <a href="https://portswigger.net/web-security/cors" target="_blank" rel="noopener noreferrer">portswigger.net/web-security/cors</a><a href="https://developer.mozilla.org/fr/docs/Web/HTTP/CORS" target="_blank" rel="noopener noreferrer">developer.mozilla.org/fr/docs/Web/HTTP/CORS</a>
+          </div>
+        </div>
+      </details>
+      
+      <details class="finding" data-severity="critical">
+        <summary>
+          <span class="tag tag-critical">Critique</span>
+          <span class="finding-title">Dépôt Git exposé</span>
+          <span class="finding-module">Fichiers sensibles</span>
+        </summary>
+        <div class="finding-body">
+          <p>Le fichier /.git/HEAD est téléchargeable par n&#39;importe qui.</p>
+          <p><b>Risque :</b> Tout l&#39;historique du code source peut être reconstitué (outils comme git-dumper), avec les mots de passe et clés qui y ont été commités.</p>
+          <p><b>Solution :</b> Bloquer l&#39;accès au dossier .git sur le serveur et ne jamais déployer ce dossier en production.</p>
+          
+          <div class="block-title">Preuve</div>
+          <pre class="code">GET https://127.0.0.1:8443/.git/HEAD -&gt; HTTP 200
+ref: refs/heads/main</pre>
+          
+          
+          <div class="block-title">Exemple de correction <button type="button" class="link-btn no-print" data-copy>copier</button></div>
+          <pre class="code"># Nginx : refuser les fichiers cachés et les sauvegardes
+location ~ /\.(?!well-known) { deny all; }
+location ~* \.(bak|old|sql|zip|tar\.gz|swp)$ { deny all; }
+
+# Apache (.htaccess)
+&lt;FilesMatch &#34;^\.|\.(bak|old|sql|zip|swp)$&#34;&gt;
+    Require all denied
+&lt;/FilesMatch&gt;</pre>
+          
+          <div class="finding-refs">
+            <span class="tag tag-owasp">A05:2021 Security Misconfiguration</span>
+            <a href="https://owasp.org/www-project-web-security-testing-guide/latest/4-Web_Application_Security_Testing/02-Configuration_and_Deployment_Management_Testing/04-Review_Old_Backup_and_Unreferenced_Files_for_Sensitive_Information" target="_blank" rel="noopener noreferrer">owasp.org/www-project-web-security-testing-guide/lat...</a>
+          </div>
+        </div>
+      </details>
+      
+      <details class="finding" data-severity="critical">
+        <summary>
+          <span class="tag tag-critical">Critique</span>
+          <span class="finding-title">Configuration Git exposée</span>
+          <span class="finding-module">Fichiers sensibles</span>
+        </summary>
+        <div class="finding-body">
+          <p>Le fichier /.git/config est téléchargeable par n&#39;importe qui.</p>
+          <p><b>Risque :</b> Révèle l&#39;adresse du dépôt distant, parfois avec un jeton d&#39;accès intégré.</p>
+          <p><b>Solution :</b> Bloquer l&#39;accès au dossier .git sur le serveur.</p>
+          
+          <div class="block-title">Preuve</div>
+          <pre class="code">GET https://127.0.0.1:8443/.git/config -&gt; HTTP 200
+[core]
+	repositoryformatversion = ****
+[remote &#34;origin&#34;]
+	url = ht****</pre>
+          
+          
+          <div class="block-title">Exemple de correction <button type="button" class="link-btn no-print" data-copy>copier</button></div>
+          <pre class="code"># Nginx : refuser les fichiers cachés et les sauvegardes
+location ~ /\.(?!well-known) { deny all; }
+location ~* \.(bak|old|sql|zip|tar\.gz|swp)$ { deny all; }
+
+# Apache (.htaccess)
+&lt;FilesMatch &#34;^\.|\.(bak|old|sql|zip|swp)$&#34;&gt;
+    Require all denied
+&lt;/FilesMatch&gt;</pre>
+          
+          <div class="finding-refs">
+            <span class="tag tag-owasp">A05:2021 Security Misconfiguration</span>
+            <a href="https://owasp.org/www-project-web-security-testing-guide/latest/4-Web_Application_Security_Testing/02-Configuration_and_Deployment_Management_Testing/04-Review_Old_Backup_and_Unreferenced_Files_for_Sensitive_Information" target="_blank" rel="noopener noreferrer">owasp.org/www-project-web-security-testing-guide/lat...</a>
+          </div>
+        </div>
+      </details>
+      
+      <details class="finding" data-severity="critical">
+        <summary>
+          <span class="tag tag-critical">Critique</span>
+          <span class="finding-title">Fichier d&#39;environnement .env exposé</span>
+          <span class="finding-module">Fichiers sensibles</span>
+        </summary>
+        <div class="finding-body">
+          <p>Le fichier /.env est téléchargeable par n&#39;importe qui.</p>
+          <p><b>Risque :</b> Contient généralement les mots de passe de base de données, clés d&#39;API et secrets applicatifs.</p>
+          <p><b>Solution :</b> Placer le fichier .env hors de la racine web, bloquer les fichiers commençant par un point, et changer immédiatement tous les secrets exposés.</p>
+          
+          <div class="block-title">Preuve</div>
+          <pre class="code">GET https://127.0.0.1:8443/.env -&gt; HTTP 200
+APP_ENV=pr****
+DB_HOST=12****
+DB_USER=at****
+DB_PASSWORD=At****
+STRIPE_SECRET=sk****</pre>
+          
+          
+          <div class="block-title">Exemple de correction <button type="button" class="link-btn no-print" data-copy>copier</button></div>
+          <pre class="code"># Nginx : refuser les fichiers cachés et les sauvegardes
+location ~ /\.(?!well-known) { deny all; }
+location ~* \.(bak|old|sql|zip|tar\.gz|swp)$ { deny all; }
+
+# Apache (.htaccess)
+&lt;FilesMatch &#34;^\.|\.(bak|old|sql|zip|swp)$&#34;&gt;
+    Require all denied
+&lt;/FilesMatch&gt;</pre>
+          
+          <div class="finding-refs">
+            <span class="tag tag-owasp">A05:2021 Security Misconfiguration</span>
+            <a href="https://owasp.org/www-project-web-security-testing-guide/latest/4-Web_Application_Security_Testing/02-Configuration_and_Deployment_Management_Testing/04-Review_Old_Backup_and_Unreferenced_Files_for_Sensitive_Information" target="_blank" rel="noopener noreferrer">owasp.org/www-project-web-security-testing-guide/lat...</a>
+          </div>
+        </div>
+      </details>
+      
+      <details class="finding" data-severity="critical">
+        <summary>
+          <span class="tag tag-critical">Critique</span>
+          <span class="finding-title">Export de base de données accessible</span>
+          <span class="finding-module">Fichiers sensibles</span>
+        </summary>
+        <div class="finding-body">
+          <p>Le fichier /backup.sql est téléchargeable par n&#39;importe qui.</p>
+          <p><b>Risque :</b> Expose l&#39;intégralité des données : comptes, e-mails, empreintes de mots de passe.</p>
+          <p><b>Solution :</b> Supprimer le fichier, le stocker hors de la racine web et évaluer la fuite de données (RGPD).</p>
+          
+          <div class="block-title">Preuve</div>
+          <pre class="code">GET https://127.0.0.1:8443/backup.sql -&gt; HTTP 200
+-- MySQL dump 10.13
+CREATE TABLE users (id INT, email VARCHAR(255), password_hash VARCHAR(255));
+INSERT INTO users VALUES (1,&#39;client@exemple.ma&#39;,&#39;$2y$10$fauxhash&#39;);</pre>
+          
+          
+          <div class="block-title">Exemple de correction <button type="button" class="link-btn no-print" data-copy>copier</button></div>
+          <pre class="code"># Nginx : refuser les fichiers cachés et les sauvegardes
+location ~ /\.(?!well-known) { deny all; }
+location ~* \.(bak|old|sql|zip|tar\.gz|swp)$ { deny all; }
+
+# Apache (.htaccess)
+&lt;FilesMatch &#34;^\.|\.(bak|old|sql|zip|swp)$&#34;&gt;
+    Require all denied
+&lt;/FilesMatch&gt;</pre>
+          
+          <div class="finding-refs">
+            <span class="tag tag-owasp">A05:2021 Security Misconfiguration</span>
+            <a href="https://owasp.org/www-project-web-security-testing-guide/latest/4-Web_Application_Security_Testing/02-Configuration_and_Deployment_Management_Testing/04-Review_Old_Backup_and_Unreferenced_Files_for_Sensitive_Information" target="_blank" rel="noopener noreferrer">owasp.org/www-project-web-security-testing-guide/lat...</a>
+          </div>
+        </div>
+      </details>
+      
+      <details class="finding" data-severity="high">
+        <summary>
+          <span class="tag tag-high">Élevée</span>
+          <span class="finding-title">Secrets visibles dans le code source de la page</span>
+          <span class="finding-module">Contenu de la page</span>
+        </summary>
+        <div class="finding-body">
+          <p>Le HTML ou le JavaScript envoyé au navigateur contient des valeurs qui ressemblent à des clés ou mots de passe.</p>
+          <p><b>Risque :</b> Tout visiteur peut lire ces valeurs (clic droit, Afficher le code source) et les réutiliser.</p>
+          <p><b>Solution :</b> Retirer les secrets du code client, les conserver côté serveur (variables d&#39;environnement) et révoquer immédiatement ceux qui ont été exposés.</p>
+          
+          <div class="block-title">Preuve</div>
+          <pre class="code">Identifiant de clé AWS : AKIA************LE
+Valeur sensible codée en dur : api_key: &#34;demo************ef&#34;</pre>
+          
+          
+          <div class="finding-refs">
+            <span class="tag tag-owasp">A02:2021 Cryptographic Failures</span>
+            <a href="https://cheatsheetseries.owasp.org/cheatsheets/Secrets_Management_Cheat_Sheet.html" target="_blank" rel="noopener noreferrer">cheatsheetseries.owasp.org/cheatsheets/Secrets_Manag...</a>
+          </div>
+        </div>
+      </details>
+      
+      <details class="finding" data-severity="high">
+        <summary>
+          <span class="tag tag-high">Élevée</span>
+          <span class="finding-title">Cookies sans attribut Secure</span>
+          <span class="finding-module">Cookies</span>
+        </summary>
+        <div class="finding-body">
+          <p>Ces cookies peuvent être envoyés sur une connexion HTTP non chiffrée.</p>
+          <p><b>Risque :</b> Un attaquant sur le réseau peut intercepter un cookie de session et usurper le compte.</p>
+          <p><b>Solution :</b> Ajouter l&#39;attribut Secure à tous les cookies d&#39;un site HTTPS.</p>
+          
+          <div class="block-title">Preuve</div>
+          <pre class="code">PHPSESSID : sans Secure, sans HttpOnly, sans SameSite
+langue : sans Secure, sans HttpOnly, sans SameSite</pre>
+          
+          
+          <div class="block-title">Exemple de correction <button type="button" class="link-btn no-print" data-copy>copier</button></div>
+          <pre class="code">Set-Cookie: session=...; Secure; HttpOnly; SameSite=Lax; Path=/</pre>
+          
+          <div class="finding-refs">
+            <span class="tag tag-owasp">A02:2021 Cryptographic Failures</span>
+            <a href="https://developer.mozilla.org/fr/docs/Web/HTTP/Cookies" target="_blank" rel="noopener noreferrer">developer.mozilla.org/fr/docs/Web/HTTP/Cookies</a><a href="https://cheatsheetseries.owasp.org/cheatsheets/Session_Management_Cheat_Sheet.html" target="_blank" rel="noopener noreferrer">cheatsheetseries.owasp.org/cheatsheets/Session_Manag...</a>
+          </div>
+        </div>
+      </details>
+      
+      <details class="finding" data-severity="high">
+        <summary>
+          <span class="tag tag-high">Élevée</span>
+          <span class="finding-title">Certificat TLS auto-signé</span>
+          <span class="finding-module">HTTPS et certificat</span>
+        </summary>
+        <div class="finding-body">
+          <p>Le navigateur ne peut pas vérifier l&#39;identité du serveur.</p>
+          <p><b>Risque :</b> Les visiteurs voient un avertissement de sécurité. Les utilisateurs habitués à ignorer ces alertes deviennent vulnérables à une interception (attaque de l&#39;homme du milieu).</p>
+          <p><b>Solution :</b> Utiliser un certificat délivré par une autorité reconnue, couvrant le nom de domaine exact, et automatiser son renouvellement.</p>
+          
+          <div class="block-title">Preuve</div>
+          <pre class="code">self-signed certificate</pre>
+          
+          
+          <div class="block-title">Exemple de correction <button type="button" class="link-btn no-print" data-copy>copier</button></div>
+          <pre class="code">sudo certbot renew --dry-run   # vérifie le renouvellement automatique</pre>
+          
+          <div class="finding-refs">
+            <span class="tag tag-owasp">A02:2021 Cryptographic Failures</span>
+            <a href="https://cheatsheetseries.owasp.org/cheatsheets/Transport_Layer_Security_Cheat_Sheet.html" target="_blank" rel="noopener noreferrer">cheatsheetseries.owasp.org/cheatsheets/Transport_Lay...</a><a href="https://ssl-config.mozilla.org/" target="_blank" rel="noopener noreferrer">ssl-config.mozilla.org/</a>
+          </div>
+        </div>
+      </details>
+      
+      <details class="finding" data-severity="medium">
+        <summary>
+          <span class="tag tag-medium">Moyenne</span>
+          <span class="finding-title">Mot de passe transmis dans l&#39;URL</span>
+          <span class="finding-module">Contenu de la page</span>
+        </summary>
+        <div class="finding-body">
+          <p>Un formulaire de connexion utilise la méthode GET.</p>
+          <p><b>Risque :</b> Le mot de passe apparaît dans l&#39;adresse : il est conservé dans l&#39;historique du navigateur, les journaux du serveur et des proxys, et peut fuiter via l&#39;en-tête Referer.</p>
+          <p><b>Solution :</b> Utiliser method=&#34;post&#34; pour tout formulaire contenant des données sensibles.</p>
+          
+          <div class="block-title">Preuve</div>
+          <pre class="code">&lt;form method=&#34;GET&#34; action=&#34;/connexion&#34;&gt;</pre>
+          
+          
+          <div class="block-title">Exemple de correction <button type="button" class="link-btn no-print" data-copy>copier</button></div>
+          <pre class="code">&lt;form method=&#34;post&#34; action=&#34;/connexion&#34;&gt;</pre>
+          
+          <div class="finding-refs">
+            <span class="tag tag-owasp">A07:2021 Identification and Authentication Failures</span>
+            <a href="https://owasp.org/www-community/vulnerabilities/Information_exposure_through_query_strings_in_url" target="_blank" rel="noopener noreferrer">owasp.org/www-community/vulnerabilities/Information_...</a>
+          </div>
+        </div>
+      </details>
+      
+      <details class="finding" data-severity="medium">
+        <summary>
+          <span class="tag tag-medium">Moyenne</span>
+          <span class="finding-title">jQuery 1.12.4 comporte des vulnérabilités connues</span>
+          <span class="finding-module">Contenu de la page</span>
+        </summary>
+        <div class="finding-body">
+          <p>Version détectée : 1.12.4. Problème connu : CVE-2020-11022 et CVE-2020-11023 : injection de script (XSS) via les fonctions de manipulation du HTML.</p>
+          <p><b>Risque :</b> Une bibliothèque vulnérable peut être exploitée sans faille dans le code du site lui-même.</p>
+          <p><b>Solution :</b> Mettre à jour vers 3.5.0 au minimum, puis tester le site.</p>
+          
+          <div class="block-title">Preuve</div>
+          <pre class="code">https://127.0.0.1:8443/static/js/jquery-1.12.4.min.js</pre>
+          
+          
+          <div class="block-title">Exemple de correction <button type="button" class="link-btn no-print" data-copy>copier</button></div>
+          <pre class="code">npm outdated
+npm update
+npm audit</pre>
+          
+          <div class="finding-refs">
+            <span class="tag tag-owasp">A06:2021 Vulnerable and Outdated Components</span>
+            <a href="https://owasp.org/Top10/A06_2021-Vulnerable_and_Outdated_Components/" target="_blank" rel="noopener noreferrer">owasp.org/Top10/A06_2021-Vulnerable_and_Outdated_Components/</a><a href="https://retirejs.github.io/retire.js/" target="_blank" rel="noopener noreferrer">retirejs.github.io/retire.js/</a>
+          </div>
+        </div>
+      </details>
+      
+      <details class="finding" data-severity="medium">
+        <summary>
+          <span class="tag tag-medium">Moyenne</span>
+          <span class="finding-title">Bootstrap 3.3.7 comporte des vulnérabilités connues</span>
+          <span class="finding-module">Contenu de la page</span>
+        </summary>
+        <div class="finding-body">
+          <p>Version détectée : 3.3.7. Problème connu : CVE-2019-8331 : XSS via les attributs des infobulles (tooltip, popover).</p>
+          <p><b>Risque :</b> Une bibliothèque vulnérable peut être exploitée sans faille dans le code du site lui-même.</p>
+          <p><b>Solution :</b> Mettre à jour vers 3.4.1 ou 4.3.1 au minimum, puis tester le site.</p>
+          
+          <div class="block-title">Preuve</div>
+          <pre class="code">https://cdnjs.cloudflare.com/ajax/libs/twitter-bootstrap/3.3.7/css/bootstrap.min.css</pre>
+          
+          
+          <div class="block-title">Exemple de correction <button type="button" class="link-btn no-print" data-copy>copier</button></div>
+          <pre class="code">npm outdated
+npm update
+npm audit</pre>
+          
+          <div class="finding-refs">
+            <span class="tag tag-owasp">A06:2021 Vulnerable and Outdated Components</span>
+            <a href="https://owasp.org/Top10/A06_2021-Vulnerable_and_Outdated_Components/" target="_blank" rel="noopener noreferrer">owasp.org/Top10/A06_2021-Vulnerable_and_Outdated_Components/</a><a href="https://retirejs.github.io/retire.js/" target="_blank" rel="noopener noreferrer">retirejs.github.io/retire.js/</a>
+          </div>
+        </div>
+      </details>
+      
+      <details class="finding" data-severity="medium">
+        <summary>
+          <span class="tag tag-medium">Moyenne</span>
+          <span class="finding-title">Lodash 4.17.15 comporte des vulnérabilités connues</span>
+          <span class="finding-module">Contenu de la page</span>
+        </summary>
+        <div class="finding-body">
+          <p>Version détectée : 4.17.15. Problème connu : CVE-2021-23337 : injection de commande via la fonction template().</p>
+          <p><b>Risque :</b> Une bibliothèque vulnérable peut être exploitée sans faille dans le code du site lui-même.</p>
+          <p><b>Solution :</b> Mettre à jour vers 4.17.21 au minimum, puis tester le site.</p>
+          
+          <div class="block-title">Preuve</div>
+          <pre class="code">https://cdnjs.cloudflare.com/ajax/libs/lodash.js/4.17.15/lodash.min.js</pre>
+          
+          
+          <div class="block-title">Exemple de correction <button type="button" class="link-btn no-print" data-copy>copier</button></div>
+          <pre class="code">npm outdated
+npm update
+npm audit</pre>
+          
+          <div class="finding-refs">
+            <span class="tag tag-owasp">A06:2021 Vulnerable and Outdated Components</span>
+            <a href="https://owasp.org/Top10/A06_2021-Vulnerable_and_Outdated_Components/" target="_blank" rel="noopener noreferrer">owasp.org/Top10/A06_2021-Vulnerable_and_Outdated_Components/</a><a href="https://retirejs.github.io/retire.js/" target="_blank" rel="noopener noreferrer">retirejs.github.io/retire.js/</a>
+          </div>
+        </div>
+      </details>
+      
+      <details class="finding" data-severity="medium">
+        <summary>
+          <span class="tag tag-medium">Moyenne</span>
+          <span class="finding-title">Cookie de session lisible par JavaScript</span>
+          <span class="finding-module">Cookies</span>
+        </summary>
+        <div class="finding-body">
+          <p>L&#39;attribut HttpOnly manque sur un cookie qui semble porter une session.</p>
+          <p><b>Risque :</b> Une faille XSS suffit à voler la session de l&#39;utilisateur via document.cookie.</p>
+          <p><b>Solution :</b> Ajouter HttpOnly aux cookies d&#39;authentification (session.cookie_httponly = 1 en PHP).</p>
+          
+          <div class="block-title">Preuve</div>
+          <pre class="code">PHPSESSID : sans Secure, sans HttpOnly, sans SameSite</pre>
+          
+          
+          <div class="block-title">Exemple de correction <button type="button" class="link-btn no-print" data-copy>copier</button></div>
+          <pre class="code"># PHP (php.ini)
+session.cookie_httponly = 1
+session.cookie_secure = 1
+session.cookie_samesite = &#34;Lax&#34;</pre>
+          
+          <div class="finding-refs">
+            <span class="tag tag-owasp">A07:2021 Identification and Authentication Failures</span>
+            <a href="https://developer.mozilla.org/fr/docs/Web/HTTP/Cookies" target="_blank" rel="noopener noreferrer">developer.mozilla.org/fr/docs/Web/HTTP/Cookies</a><a href="https://cheatsheetseries.owasp.org/cheatsheets/Session_Management_Cheat_Sheet.html" target="_blank" rel="noopener noreferrer">cheatsheetseries.owasp.org/cheatsheets/Session_Manag...</a>
+          </div>
+        </div>
+      </details>
+      
+      <details class="finding" data-severity="medium">
+        <summary>
+          <span class="tag tag-medium">Moyenne</span>
+          <span class="finding-title">Messages d&#39;erreur détaillés visibles</span>
+          <span class="finding-module">Fuites d&#39;informations</span>
+        </summary>
+        <div class="finding-body">
+          <p>La page inexistante affiche une trace d&#39;erreur Python.</p>
+          <p><b>Risque :</b> Les traces d&#39;erreur révèlent chemins de fichiers, requêtes SQL, versions et parfois des secrets. Une console de débogage active permet d&#39;exécuter du code.</p>
+          <p><b>Solution :</b> Désactiver le mode debug en production et afficher une page d&#39;erreur générique ; journaliser les détails côté serveur uniquement.</p>
+          
+          <div class="block-title">Preuve</div>
+          <pre class="code">https://127.0.0.1:8443/websentinel-0b9db9962a (HTTP 404)
+... html&gt; Internal error Traceback (most recent call last): File &#34;/var/www/atlas/app.py&#34;, line 42, in handle product = db.execute(&#34;SELECT * FROM products WHERE slug = &#39;%s&#39;&#34; % slug) sqlite3.OperationalError: no such tabl ...</pre>
+          
+          
+          <div class="block-title">Exemple de correction <button type="button" class="link-btn no-print" data-copy>copier</button></div>
+          <pre class="code"># Django
+DEBUG = False
+
+# Flask
+app.run(debug=False)
+
+# PHP (php.ini)
+display_errors = Off
+log_errors = On</pre>
+          
+          <div class="finding-refs">
+            <span class="tag tag-owasp">A05:2021 Security Misconfiguration</span>
+            <a href="https://owasp.org/www-community/Improper_Error_Handling" target="_blank" rel="noopener noreferrer">owasp.org/www-community/Improper_Error_Handling</a>
+          </div>
+        </div>
+      </details>
+      
+      <details class="finding" data-severity="medium">
+        <summary>
+          <span class="tag tag-medium">Moyenne</span>
+          <span class="finding-title">Page phpinfo() publique</span>
+          <span class="finding-module">Fichiers sensibles</span>
+        </summary>
+        <div class="finding-body">
+          <p>Le fichier /phpinfo.php est téléchargeable par n&#39;importe qui.</p>
+          <p><b>Risque :</b> Révèle la configuration complète de PHP, les chemins et les variables d&#39;environnement.</p>
+          <p><b>Solution :</b> Supprimer ce fichier de diagnostic.</p>
+          
+          <div class="block-title">Preuve</div>
+          <pre class="code">GET https://127.0.0.1:8443/phpinfo.php -&gt; HTTP 200</pre>
+          
+          
+          <div class="block-title">Exemple de correction <button type="button" class="link-btn no-print" data-copy>copier</button></div>
+          <pre class="code"># Nginx : refuser les fichiers cachés et les sauvegardes
+location ~ /\.(?!well-known) { deny all; }
+location ~* \.(bak|old|sql|zip|tar\.gz|swp)$ { deny all; }
+
+# Apache (.htaccess)
+&lt;FilesMatch &#34;^\.|\.(bak|old|sql|zip|swp)$&#34;&gt;
+    Require all denied
+&lt;/FilesMatch&gt;</pre>
+          
+          <div class="finding-refs">
+            <span class="tag tag-owasp">A05:2021 Security Misconfiguration</span>
+            <a href="https://owasp.org/www-project-web-security-testing-guide/latest/4-Web_Application_Security_Testing/02-Configuration_and_Deployment_Management_Testing/04-Review_Old_Backup_and_Unreferenced_Files_for_Sensitive_Information" target="_blank" rel="noopener noreferrer">owasp.org/www-project-web-security-testing-guide/lat...</a>
+          </div>
+        </div>
+      </details>
+      
+      <details class="finding" data-severity="medium">
+        <summary>
+          <span class="tag tag-medium">Moyenne</span>
+          <span class="finding-title">Listage de répertoire activé</span>
+          <span class="finding-module">Fichiers sensibles</span>
+        </summary>
+        <div class="finding-body">
+          <p>Le serveur affiche la liste des fichiers lorsqu&#39;un dossier n&#39;a pas de page d&#39;index.</p>
+          <p><b>Risque :</b> Des fichiers non destinés au public (documents, sauvegardes, téléversements) deviennent trouvables.</p>
+          <p><b>Solution :</b> Désactiver l&#39;indexation automatique des dossiers.</p>
+          
+          <div class="block-title">Preuve</div>
+          <pre class="code">https://127.0.0.1:8443/uploads/</pre>
+          
+          
+          <div class="block-title">Exemple de correction <button type="button" class="link-btn no-print" data-copy>copier</button></div>
+          <pre class="code"># Nginx
+autoindex off;
+
+# Apache
+Options -Indexes</pre>
+          
+          <div class="finding-refs">
+            <span class="tag tag-owasp">A05:2021 Security Misconfiguration</span>
+            <a href="https://cwe.mitre.org/data/definitions/548.html" target="_blank" rel="noopener noreferrer">cwe.mitre.org/data/definitions/548.html</a>
+          </div>
+        </div>
+      </details>
+      
+      <details class="finding" data-severity="medium">
+        <summary>
+          <span class="tag tag-medium">Moyenne</span>
+          <span class="finding-title">En-tête HSTS absent</span>
+          <span class="finding-module">En-têtes de sécurité</span>
+        </summary>
+        <div class="finding-body">
+          <p>Strict-Transport-Security n&#39;est pas envoyé par le serveur.</p>
+          <p><b>Risque :</b> Le navigateur peut encore tenter une première connexion en HTTP, exploitable par une attaque de type SSL stripping.</p>
+          <p><b>Solution :</b> Envoyer HSTS avec une durée d&#39;au moins un an une fois HTTPS opérationnel.</p>
+          
+          <div class="block-title">Preuve</div>
+          <pre class="code">Strict-Transport-Security : absent</pre>
+          
+          
+          <div class="block-title">Exemple de correction <button type="button" class="link-btn no-print" data-copy>copier</button></div>
+          <pre class="code"># Nginx
+add_header Strict-Transport-Security &#34;max-age=31536000; includeSubDomains&#34; always;
+
+# Apache
+Header always set Strict-Transport-Security &#34;max-age=31536000; includeSubDomains&#34;</pre>
+          
+          <div class="finding-refs">
+            <span class="tag tag-owasp">A05:2021 Security Misconfiguration</span>
+            <a href="https://developer.mozilla.org/fr/docs/Web/HTTP/Headers/Strict-Transport-Security" target="_blank" rel="noopener noreferrer">developer.mozilla.org/fr/docs/Web/HTTP/Headers/Stric...</a><a href="https://owasp.org/www-project-secure-headers/" target="_blank" rel="noopener noreferrer">owasp.org/www-project-secure-headers/</a>
+          </div>
+        </div>
+      </details>
+      
+      <details class="finding" data-severity="medium">
+        <summary>
+          <span class="tag tag-medium">Moyenne</span>
+          <span class="finding-title">Aucune Content Security Policy</span>
+          <span class="finding-module">En-têtes de sécurité</span>
+        </summary>
+        <div class="finding-body">
+          <p>Le serveur ne déclare pas quelles sources de scripts, styles et images sont autorisées.</p>
+          <p><b>Risque :</b> En cas de faille XSS, le navigateur exécute n&#39;importe quel script injecté. La CSP est la principale défense en profondeur contre ces attaques.</p>
+          <p><b>Solution :</b> Définir une CSP restrictive, en commençant par le mode Report-Only pour la mettre au point.</p>
+          
+          <div class="block-title">Preuve</div>
+          <pre class="code">Content-Security-Policy : absent</pre>
+          
+          
+          <div class="block-title">Exemple de correction <button type="button" class="link-btn no-print" data-copy>copier</button></div>
+          <pre class="code"># Point de départ strict, à adapter aux ressources réellement utilisées
+Content-Security-Policy: default-src &#39;self&#39;; script-src &#39;self&#39;; object-src &#39;none&#39;; base-uri &#39;self&#39;; frame-ancestors &#39;none&#39;; form-action &#39;self&#39;</pre>
+          
+          <div class="finding-refs">
+            <span class="tag tag-owasp">A05:2021 Security Misconfiguration</span>
+            <a href="https://developer.mozilla.org/fr/docs/Web/HTTP/Headers/Content-Security-Policy" target="_blank" rel="noopener noreferrer">developer.mozilla.org/fr/docs/Web/HTTP/Headers/Conte...</a><a href="https://cheatsheetseries.owasp.org/cheatsheets/Content_Security_Policy_Cheat_Sheet.html" target="_blank" rel="noopener noreferrer">cheatsheetseries.owasp.org/cheatsheets/Content_Secur...</a>
+          </div>
+        </div>
+      </details>
+      
+      <details class="finding" data-severity="medium">
+        <summary>
+          <span class="tag tag-medium">Moyenne</span>
+          <span class="finding-title">Site intégrable dans une page tierce (clickjacking)</span>
+          <span class="finding-module">En-têtes de sécurité</span>
+        </summary>
+        <div class="finding-body">
+          <p>Ni X-Frame-Options ni frame-ancestors ne sont définis.</p>
+          <p><b>Risque :</b> Un site malveillant peut afficher ce site dans une iframe invisible et piéger l&#39;utilisateur pour qu&#39;il clique sur des boutons à son insu.</p>
+          <p><b>Solution :</b> Ajouter X-Frame-Options: DENY ou la directive CSP frame-ancestors &#39;none&#39;.</p>
+          
+          <div class="block-title">Preuve</div>
+          <pre class="code">X-Frame-Options : absent</pre>
+          
+          
+          <div class="block-title">Exemple de correction <button type="button" class="link-btn no-print" data-copy>copier</button></div>
+          <pre class="code"># Nginx
+add_header X-Frame-Options &#34;DENY&#34; always;
+
+# Apache
+Header always set X-Frame-Options &#34;DENY&#34;</pre>
+          
+          <div class="finding-refs">
+            <span class="tag tag-owasp">A05:2021 Security Misconfiguration</span>
+            <a href="https://developer.mozilla.org/fr/docs/Web/HTTP/Headers/X-Frame-Options" target="_blank" rel="noopener noreferrer">developer.mozilla.org/fr/docs/Web/HTTP/Headers/X-Fra...</a><a href="https://owasp.org/www-community/attacks/Clickjacking" target="_blank" rel="noopener noreferrer">owasp.org/www-community/attacks/Clickjacking</a>
+          </div>
+        </div>
+      </details>
+      
+      <details class="finding" data-severity="medium">
+        <summary>
+          <span class="tag tag-medium">Moyenne</span>
+          <span class="finding-title">Méthode TRACE activée</span>
+          <span class="finding-module">Méthodes HTTP</span>
+        </summary>
+        <div class="finding-body">
+          <p>Le serveur renvoie la requête reçue, en-têtes compris.</p>
+          <p><b>Risque :</b> Combinée à une autre faille, TRACE peut exposer des en-têtes sensibles (cookies HttpOnly, en-têtes d&#39;authentification) : attaque Cross-Site Tracing.</p>
+          <p><b>Solution :</b> Désactiver TRACE sur le serveur web.</p>
+          
+          <div class="block-title">Preuve</div>
+          <pre class="code">TRACE https://127.0.0.1:8443/ -&gt; HTTP 200, l&#39;en-tête de test est renvoyé dans le corps.</pre>
+          
+          
+          <div class="block-title">Exemple de correction <button type="button" class="link-btn no-print" data-copy>copier</button></div>
+          <pre class="code"># Apache
+TraceEnable off
+
+# Nginx : TRACE est refusé par défaut</pre>
+          
+          <div class="finding-refs">
+            <span class="tag tag-owasp">A05:2021 Security Misconfiguration</span>
+            <a href="https://owasp.org/www-community/attacks/Cross_Site_Tracing" target="_blank" rel="noopener noreferrer">owasp.org/www-community/attacks/Cross_Site_Tracing</a>
+          </div>
+        </div>
+      </details>
+      
+      <details class="finding" data-severity="low">
+        <summary>
+          <span class="tag tag-low">Faible</span>
+          <span class="finding-title">Formulaire sans jeton anti-CSRF apparent</span>
+          <span class="finding-module">Contenu de la page</span>
+        </summary>
+        <div class="finding-body">
+          <p>Aucun champ caché de type jeton CSRF n&#39;a été trouvé dans ce formulaire POST. La protection peut exister ailleurs (en-tête, cookie SameSite) : vérification manuelle conseillée.</p>
+          <p><b>Risque :</b> Un site tiers pourrait faire soumettre ce formulaire par un utilisateur connecté, à son insu.</p>
+          <p><b>Solution :</b> Ajouter un jeton aléatoire par session, vérifié côté serveur à chaque requête POST.</p>
+          
+          <div class="block-title">Preuve</div>
+          <pre class="code">&lt;form method=&#34;POST&#34; action=&#34;/newsletter&#34;&gt;</pre>
+          
+          
+          <div class="block-title">Exemple de correction <button type="button" class="link-btn no-print" data-copy>copier</button></div>
+          <pre class="code">&lt;input type=&#34;hidden&#34; name=&#34;csrf_token&#34; value=&#34;{{ csrf_token() }}&#34;&gt;</pre>
+          
+          <div class="finding-refs">
+            <span class="tag tag-owasp">A01:2021 Broken Access Control</span>
+            <a href="https://cheatsheetseries.owasp.org/cheatsheets/Cross-Site_Request_Forgery_Prevention_Cheat_Sheet.html" target="_blank" rel="noopener noreferrer">cheatsheetseries.owasp.org/cheatsheets/Cross-Site_Re...</a>
+          </div>
+        </div>
+      </details>
+      
+      <details class="finding" data-severity="low">
+        <summary>
+          <span class="tag tag-low">Faible</span>
+          <span class="finding-title">Ressources tierces sans contrôle d&#39;intégrité (SRI)</span>
+          <span class="finding-module">Contenu de la page</span>
+        </summary>
+        <div class="finding-body">
+          <p>2 script(s) ou feuille(s) de style d&#39;un autre domaine sont chargés sans attribut integrity.</p>
+          <p><b>Risque :</b> Si le CDN est compromis, le code malveillant s&#39;exécute directement sur ce site (attaque de la chaîne d&#39;approvisionnement).</p>
+          <p><b>Solution :</b> Ajouter les attributs integrity et crossorigin aux ressources servies par un CDN.</p>
+          
+          <div class="block-title">Preuve</div>
+          <pre class="code">https://cdnjs.cloudflare.com/ajax/libs/lodash.js/4.17.15/lodash.min.js
+https://cdnjs.cloudflare.com/ajax/libs/twitter-bootstrap/3.3.7/css/bootstrap.min.css</pre>
+          
+          
+          <div class="block-title">Exemple de correction <button type="button" class="link-btn no-print" data-copy>copier</button></div>
+          <pre class="code">&lt;script src=&#34;https://cdn.exemple.com/lib.min.js&#34;
+        integrity=&#34;sha384-...&#34; crossorigin=&#34;anonymous&#34;&gt;&lt;/script&gt;</pre>
+          
+          <div class="finding-refs">
+            <span class="tag tag-owasp">A08:2021 Software and Data Integrity Failures</span>
+            <a href="https://developer.mozilla.org/fr/docs/Web/Security/Subresource_Integrity" target="_blank" rel="noopener noreferrer">developer.mozilla.org/fr/docs/Web/Security/Subresour...</a>
+          </div>
+        </div>
+      </details>
+      
+      <details class="finding" data-severity="low">
+        <summary>
+          <span class="tag tag-low">Faible</span>
+          <span class="finding-title">Commentaires HTML révélant des informations internes</span>
+          <span class="finding-module">Contenu de la page</span>
+        </summary>
+        <div class="finding-body">
+          <p>1 commentaire(s) du code source mentionnent des éléments sensibles (identifiants, tâches, débogage).</p>
+          <p><b>Risque :</b> Les commentaires sont envoyés à chaque visiteur et renseignent un attaquant sur le fonctionnement interne.</p>
+          <p><b>Solution :</b> Supprimer les commentaires de développement lors de la mise en production (minification).</p>
+          
+          <div class="block-title">Preuve</div>
+          <pre class="code">&lt;!-- TODO: supprimer le compte de test avant la mise en ligne (login: admin / mdp: admi**23) --&gt;</pre>
+          
+          
+          <div class="finding-refs">
+            <span class="tag tag-owasp">A05:2021 Security Misconfiguration</span>
+            <a href="https://owasp.org/www-project-web-security-testing-guide/latest/4-Web_Application_Security_Testing/01-Information_Gathering/05-Review_Web_Page_Content_for_Information_Leakage" target="_blank" rel="noopener noreferrer">owasp.org/www-project-web-security-testing-guide/lat...</a>
+          </div>
+        </div>
+      </details>
+      
+      <details class="finding" data-severity="low">
+        <summary>
+          <span class="tag tag-low">Faible</span>
+          <span class="finding-title">Cookies sans attribut SameSite</span>
+          <span class="finding-module">Cookies</span>
+        </summary>
+        <div class="finding-body">
+          <p>Le comportement dépend du navigateur (Lax par défaut sur les plus récents).</p>
+          <p><b>Risque :</b> Protection CSRF non garantie sur tous les navigateurs.</p>
+          <p><b>Solution :</b> Déclarer explicitement SameSite=Lax (ou Strict pour les cookies sensibles).</p>
+          
+          <div class="block-title">Preuve</div>
+          <pre class="code">PHPSESSID : sans Secure, sans HttpOnly, sans SameSite
+langue : sans Secure, sans HttpOnly, sans SameSite</pre>
+          
+          
+          <div class="finding-refs">
+            <span class="tag tag-owasp">A01:2021 Broken Access Control</span>
+            <a href="https://developer.mozilla.org/fr/docs/Web/HTTP/Cookies" target="_blank" rel="noopener noreferrer">developer.mozilla.org/fr/docs/Web/HTTP/Cookies</a><a href="https://cheatsheetseries.owasp.org/cheatsheets/Session_Management_Cheat_Sheet.html" target="_blank" rel="noopener noreferrer">cheatsheetseries.owasp.org/cheatsheets/Session_Manag...</a>
+          </div>
+        </div>
+      </details>
+      
+      <details class="finding" data-severity="low">
+        <summary>
+          <span class="tag tag-low">Faible</span>
+          <span class="finding-title">Version du serveur web exposée</span>
+          <span class="finding-module">Fuites d&#39;informations</span>
+        </summary>
+        <div class="finding-body">
+          <p>L&#39;en-tête Server indique le logiciel et sa version exacte.</p>
+          <p><b>Risque :</b> Un attaquant peut rechercher directement les vulnérabilités connues (CVE) de cette version et cibler ses attaques.</p>
+          <p><b>Solution :</b> Masquer la version dans la configuration du serveur.</p>
+          
+          <div class="block-title">Preuve</div>
+          <pre class="code">Server : Apache/2.4.29 (Ubuntu)</pre>
+          
+          
+          <div class="block-title">Exemple de correction <button type="button" class="link-btn no-print" data-copy>copier</button></div>
+          <pre class="code"># Nginx
+server_tokens off;
+
+# Apache
+ServerTokens Prod
+ServerSignature Off</pre>
+          
+          <div class="finding-refs">
+            <span class="tag tag-owasp">A05:2021 Security Misconfiguration</span>
+            <a href="https://owasp.org/www-project-web-security-testing-guide/latest/4-Web_Application_Security_Testing/01-Information_Gathering/02-Fingerprint_Web_Server" target="_blank" rel="noopener noreferrer">owasp.org/www-project-web-security-testing-guide/lat...</a>
+          </div>
+        </div>
+      </details>
+      
+      <details class="finding" data-severity="low">
+        <summary>
+          <span class="tag tag-low">Faible</span>
+          <span class="finding-title">En-têtes révélant la technologie du site</span>
+          <span class="finding-module">Fuites d&#39;informations</span>
+        </summary>
+        <div class="finding-body">
+          <p>Le serveur annonce le langage ou le framework utilisé, parfois avec sa version.</p>
+          <p><b>Risque :</b> Facilite la phase de reconnaissance d&#39;un attaquant.</p>
+          <p><b>Solution :</b> Supprimer ces en-têtes dans la configuration de l&#39;application ou du serveur.</p>
+          
+          <div class="block-title">Preuve</div>
+          <pre class="code">X-Powered-By : PHP/7.2.24</pre>
+          
+          
+          <div class="block-title">Exemple de correction <button type="button" class="link-btn no-print" data-copy>copier</button></div>
+          <pre class="code"># PHP (php.ini)
+expose_php = Off
+
+# Express (Node.js)
+app.disable(&#39;x-powered-by&#39;);
+
+# Nginx (proxy)
+proxy_hide_header X-Powered-By;</pre>
+          
+          <div class="finding-refs">
+            <span class="tag tag-owasp">A05:2021 Security Misconfiguration</span>
+            <a href="https://owasp.org/www-project-secure-headers/" target="_blank" rel="noopener noreferrer">owasp.org/www-project-secure-headers/</a>
+          </div>
+        </div>
+      </details>
+      
+      <details class="finding" data-severity="low">
+        <summary>
+          <span class="tag tag-low">Faible</span>
+          <span class="finding-title">Version du CMS affichée dans le code HTML</span>
+          <span class="finding-module">Fuites d&#39;informations</span>
+        </summary>
+        <div class="finding-body">
+          <p>La balise meta generator indique le CMS et sa version.</p>
+          <p><b>Risque :</b> Permet d&#39;identifier instantanément un CMS non mis à jour.</p>
+          <p><b>Solution :</b> Retirer la balise generator et maintenir le CMS à jour.</p>
+          
+          <div class="block-title">Preuve</div>
+          <pre class="code">&lt;meta name=&#34;generator&#34; content=&#34;WordPress 5.2.1&#34;&gt;</pre>
+          
+          
+          <div class="block-title">Exemple de correction <button type="button" class="link-btn no-print" data-copy>copier</button></div>
+          <pre class="code">// WordPress (functions.php)
+remove_action(&#39;wp_head&#39;, &#39;wp_generator&#39;);</pre>
+          
+          <div class="finding-refs">
+            <span class="tag tag-owasp">A05:2021 Security Misconfiguration</span>
+            
+          </div>
+        </div>
+      </details>
+      
+      <details class="finding" data-severity="low">
+        <summary>
+          <span class="tag tag-low">Faible</span>
+          <span class="finding-title">En-tête X-Content-Type-Options absent</span>
+          <span class="finding-module">En-têtes de sécurité</span>
+        </summary>
+        <div class="finding-body">
+          <p>Le navigateur peut deviner le type d&#39;un fichier au lieu de respecter celui déclaré.</p>
+          <p><b>Risque :</b> Un fichier téléversé (image, texte) peut être interprété comme un script.</p>
+          <p><b>Solution :</b> Envoyer X-Content-Type-Options: nosniff sur toutes les réponses.</p>
+          
+          <div class="block-title">Preuve</div>
+          <pre class="code">X-Content-Type-Options : absent</pre>
+          
+          
+          <div class="block-title">Exemple de correction <button type="button" class="link-btn no-print" data-copy>copier</button></div>
+          <pre class="code"># Nginx
+add_header X-Content-Type-Options &#34;nosniff&#34; always;
+
+# Apache
+Header always set X-Content-Type-Options &#34;nosniff&#34;</pre>
+          
+          <div class="finding-refs">
+            <span class="tag tag-owasp">A05:2021 Security Misconfiguration</span>
+            <a href="https://developer.mozilla.org/fr/docs/Web/HTTP/Headers/X-Content-Type-Options" target="_blank" rel="noopener noreferrer">developer.mozilla.org/fr/docs/Web/HTTP/Headers/X-Con...</a>
+          </div>
+        </div>
+      </details>
+      
+      <details class="finding" data-severity="low">
+        <summary>
+          <span class="tag tag-low">Faible</span>
+          <span class="finding-title">Politique de référent absente ou trop ouverte</span>
+          <span class="finding-module">En-têtes de sécurité</span>
+        </summary>
+        <div class="finding-body">
+          <p>L&#39;adresse complète des pages peut être transmise aux sites externes via l&#39;en-tête Referer.</p>
+          <p><b>Risque :</b> Des paramètres sensibles présents dans les URL (jetons, identifiants) peuvent fuiter vers des tiers.</p>
+          <p><b>Solution :</b> Utiliser Referrer-Policy: strict-origin-when-cross-origin.</p>
+          
+          <div class="block-title">Preuve</div>
+          <pre class="code">Referrer-Policy : absent</pre>
+          
+          
+          <div class="block-title">Exemple de correction <button type="button" class="link-btn no-print" data-copy>copier</button></div>
+          <pre class="code"># Nginx
+add_header Referrer-Policy &#34;strict-origin-when-cross-origin&#34; always;</pre>
+          
+          <div class="finding-refs">
+            <span class="tag tag-owasp">A05:2021 Security Misconfiguration</span>
+            <a href="https://developer.mozilla.org/fr/docs/Web/HTTP/Headers/Referrer-Policy" target="_blank" rel="noopener noreferrer">developer.mozilla.org/fr/docs/Web/HTTP/Headers/Refer...</a>
+          </div>
+        </div>
+      </details>
+      
+      <details class="finding" data-severity="low">
+        <summary>
+          <span class="tag tag-low">Faible</span>
+          <span class="finding-title">Méthodes HTTP sensibles annoncées</span>
+          <span class="finding-module">Méthodes HTTP</span>
+        </summary>
+        <div class="finding-body">
+          <p>Le serveur déclare accepter des méthodes qui modifient des ressources : DELETE, PUT.</p>
+          <p><b>Risque :</b> Si elles ne sont pas protégées par une authentification, ces méthodes peuvent permettre de déposer ou supprimer des fichiers (WebDAV mal configuré).</p>
+          <p><b>Solution :</b> Limiter les méthodes à GET, POST et HEAD sur les pages publiques ; vérifier manuellement leur protection.</p>
+          
+          <div class="block-title">Preuve</div>
+          <pre class="code">OPTIONS https://127.0.0.1:8443/
+Allow: GET, POST, PUT, DELETE, OPTIONS, TRACE</pre>
+          
+          
+          <div class="block-title">Exemple de correction <button type="button" class="link-btn no-print" data-copy>copier</button></div>
+          <pre class="code"># Nginx
+if ($request_method !~ ^(GET|HEAD|POST)$) { return 405; }
+
+# Apache
+&lt;LimitExcept GET POST HEAD&gt;
+    Require all denied
+&lt;/LimitExcept&gt;</pre>
+          
+          <div class="finding-refs">
+            <span class="tag tag-owasp">A05:2021 Security Misconfiguration</span>
+            <a href="https://owasp.org/www-project-web-security-testing-guide/latest/4-Web_Application_Security_Testing/02-Configuration_and_Deployment_Management_Testing/06-Test_HTTP_Methods" target="_blank" rel="noopener noreferrer">owasp.org/www-project-web-security-testing-guide/lat...</a>
+          </div>
+        </div>
+      </details>
+      
+      <details class="finding" data-severity="info">
+        <summary>
+          <span class="tag tag-info">Information</span>
+          <span class="finding-title">Page d&#39;administration accessible publiquement</span>
+          <span class="finding-module">Fichiers sensibles</span>
+        </summary>
+        <div class="finding-body">
+          <p>Un formulaire d&#39;authentification répond à l&#39;adresse /admin/.</p>
+          <p><b>Risque :</b> Cible directe pour des attaques par force brute ou par réutilisation de mots de passe.</p>
+          <p><b>Solution :</b> Restreindre l&#39;accès par adresse IP ou VPN, activer la double authentification et limiter le nombre de tentatives.</p>
+          
+          <div class="block-title">Preuve</div>
+          <pre class="code">GET https://127.0.0.1:8443/admin/ -&gt; HTTP 200</pre>
+          
+          
+          <div class="block-title">Exemple de correction <button type="button" class="link-btn no-print" data-copy>copier</button></div>
+          <pre class="code"># Nginx
+location /admin/ {
+    allow 203.0.113.10;   # IP de l&#39;administrateur
+    deny all;
+}</pre>
+          
+          <div class="finding-refs">
+            <span class="tag tag-owasp">A07:2021 Identification and Authentication Failures</span>
+            <a href="https://cheatsheetseries.owasp.org/cheatsheets/Authentication_Cheat_Sheet.html" target="_blank" rel="noopener noreferrer">cheatsheetseries.owasp.org/cheatsheets/Authenticatio...</a>
+          </div>
+        </div>
+      </details>
+      
+      <details class="finding" data-severity="info">
+        <summary>
+          <span class="tag tag-info">Information</span>
+          <span class="finding-title">robots.txt signale des chemins sensibles</span>
+          <span class="finding-module">Fichiers sensibles</span>
+        </summary>
+        <div class="finding-body">
+          <p>Le fichier robots.txt est public : les chemins « cachés » aux moteurs de recherche y sont lisibles.</p>
+          <p><b>Risque :</b> Indique à un attaquant où chercher en priorité.</p>
+          <p><b>Solution :</b> Protéger ces zones par une authentification plutôt que par robots.txt.</p>
+          
+          <div class="block-title">Preuve</div>
+          <pre class="code">Disallow: /admin/
+Disallow: /backup/</pre>
+          
+          
+          <div class="finding-refs">
+            <span class="tag tag-owasp">A05:2021 Security Misconfiguration</span>
+            <a href="https://developers.google.com/search/docs/crawling-indexing/robots/intro?hl=fr" target="_blank" rel="noopener noreferrer">developers.google.com/search/docs/crawling-indexing/...</a>
+          </div>
+        </div>
+      </details>
+      
+      <details class="finding" data-severity="info">
+        <summary>
+          <span class="tag tag-info">Information</span>
+          <span class="finding-title">Pas de fichier security.txt</span>
+          <span class="finding-module">Fichiers sensibles</span>
+        </summary>
+        <div class="finding-body">
+          <p>Aucun contact n&#39;est publié pour signaler une vulnérabilité (RFC 9116).</p>
+          <p><b>Risque :</b> Une personne qui découvre une faille ne sait pas à qui la signaler.</p>
+          <p><b>Solution :</b> Publier /.well-known/security.txt avec au minimum les champs Contact et Expires.</p>
+          
+          <div class="block-title">Preuve</div>
+          <pre class="code">/.well-known/security.txt introuvable</pre>
+          
+          
+          <div class="block-title">Exemple de correction <button type="button" class="link-btn no-print" data-copy>copier</button></div>
+          <pre class="code">Contact: mailto:securite@exemple.fr
+Expires: 2027-12-31T23:59:59.000Z
+Preferred-Languages: fr, en</pre>
+          
+          <div class="finding-refs">
+            
+            <a href="https://securitytxt.org/" target="_blank" rel="noopener noreferrer">securitytxt.org/</a><a href="https://www.rfc-editor.org/rfc/rfc9116" target="_blank" rel="noopener noreferrer">www.rfc-editor.org/rfc/rfc9116</a>
+          </div>
+        </div>
+      </details>
+      
+      <details class="finding" data-severity="info">
+        <summary>
+          <span class="tag tag-info">Information</span>
+          <span class="finding-title">Permissions-Policy absente</span>
+          <span class="finding-module">En-têtes de sécurité</span>
+        </summary>
+        <div class="finding-body">
+          <p>Aucune restriction n&#39;est posée sur la caméra, le micro, la géolocalisation, etc.</p>
+          <p><b>Risque :</b> Un script tiers compromis pourrait demander l&#39;accès à ces fonctionnalités.</p>
+          <p><b>Solution :</b> Désactiver les fonctionnalités inutilisées.</p>
+          
+          <div class="block-title">Preuve</div>
+          <pre class="code">Permissions-Policy : absent</pre>
+          
+          
+          <div class="block-title">Exemple de correction <button type="button" class="link-btn no-print" data-copy>copier</button></div>
+          <pre class="code">add_header Permissions-Policy &#34;camera=(), microphone=(), geolocation=(), payment=()&#34; always;</pre>
+          
+          <div class="finding-refs">
+            <span class="tag tag-owasp">A05:2021 Security Misconfiguration</span>
+            <a href="https://developer.mozilla.org/fr/docs/Web/HTTP/Headers/Permissions-Policy" target="_blank" rel="noopener noreferrer">developer.mozilla.org/fr/docs/Web/HTTP/Headers/Permi...</a>
+          </div>
+        </div>
+      </details>
+      
+      <details class="finding" data-severity="info">
+        <summary>
+          <span class="tag tag-info">Information</span>
+          <span class="finding-title">Cross-Origin-Opener-Policy absente</span>
+          <span class="finding-module">En-têtes de sécurité</span>
+        </summary>
+        <div class="finding-body">
+          <p>Les fenêtres ouvertes par d&#39;autres sites peuvent garder une référence vers celle-ci.</p>
+          <p><b>Risque :</b> Facilite certaines attaques par canal auxiliaire (XS-Leaks).</p>
+          <p><b>Solution :</b> Envoyer Cross-Origin-Opener-Policy: same-origin si le site n&#39;utilise pas de pop-ups tierces.</p>
+          
+          <div class="block-title">Preuve</div>
+          <pre class="code">Cross-Origin-Opener-Policy : absent</pre>
+          
+          
+          <div class="block-title">Exemple de correction <button type="button" class="link-btn no-print" data-copy>copier</button></div>
+          <pre class="code">add_header Cross-Origin-Opener-Policy &#34;same-origin&#34; always;</pre>
+          
+          <div class="finding-refs">
+            <span class="tag tag-owasp">A05:2021 Security Misconfiguration</span>
+            <a href="https://developer.mozilla.org/fr/docs/Web/HTTP/Headers/Cross-Origin-Opener-Policy" target="_blank" rel="noopener noreferrer">developer.mozilla.org/fr/docs/Web/HTTP/Headers/Cross...</a>
+          </div>
+        </div>
+      </details>
+      
+    </div>
+    <p class="empty" data-empty hidden>Aucune alerte pour cette gravité.</p>
+    
+  </div>
+
+  <div class="tab-panel" data-panel="ok">
+    <h2 class="print-only">Contrôles OK</h2>
+    <table class="table table-sm">
+      <thead><tr><th>Contrôle</th><th>Module</th><th>Détail</th></tr></thead>
+      <tbody>
+        
+        <tr><td><span class="ok-icon" aria-hidden="true"></span>Aucun contenu mixte</td><td class="nowrap">Contenu de la page</td><td class="hint">Toutes les ressources de la page sont chargées en HTTPS.</td></tr>
+        
+        <tr><td><span class="ok-icon" aria-hidden="true"></span>Seules les versions modernes de TLS sont acceptées</td><td class="nowrap">HTTPS et certificat</td><td class="hint">TLS 1.0 et 1.1 sont refusés. Protocole négocié : TLSv1.3.</td></tr>
+        
+        <tr><td><span class="ok-icon" aria-hidden="true"></span>Port HTTP fermé ou inaccessible</td><td class="nowrap">HTTPS et certificat</td><td class="hint">Le site n&#39;accepte pas de connexion HTTP non chiffrée.</td></tr>
+        
+      </tbody>
+    </table>
+  </div>
+
+  <div class="tab-panel" data-panel="infos">
+    <h2 class="print-only">Infos techniques</h2>
+    <div class="info-grid">
+      <div class="info-box">
+        <h3>Serveur</h3>
+        <dl class="kv">
+          <dt>Code HTTP</dt><dd>200</dd>
+          <dt>Temps de réponse</dt><dd>459 ms</dd>
+          <dt>Certificat vérifié</dt><dd>non</dd>
+          <dt>Méthodes (OPTIONS)</dt><dd class="mono">DELETE, GET, OPTIONS, POST, PUT, TRACE</dd>
+          
+        </dl>
+      </div>
+
+      
+      <div class="info-box">
+        <h3>Certificat TLS</h3>
+        <dl class="kv">
+          <dt>Sujet</dt><dd class="mono">*</dd>
+          <dt>Émetteur</dt><dd>Dummy Certificate</dd>
+          <dt>Expire le</dt><dd>04/12/2027 à 10:57 (364 j)</dd>
+          <dt>Protocole</dt><dd class="mono">TLSv1.3</dd>
+          <dt>Chiffrement</dt><dd class="mono">TLS_AES_256_GCM_SHA384</dd>
+        </dl>
+      </div>
+      
+
+      <div class="info-box">
+        <h3>Technologies détectées</h3>
+        
+        <table class="table table-sm">
+          <tr><td><b>Apache/2.4.29 (Ubuntu)</b></td><td class="hint">en-tête Server</td></tr><tr><td><b>PHP/7.2.24</b></td><td class="hint">en-tête X-Powered-By</td></tr><tr><td><b>PHP</b></td><td class="hint">cookie PHPSESSID</td></tr><tr><td><b>WordPress 5.2.1</b></td><td class="hint">balise meta generator</td></tr><tr><td><b>jQuery 1.12.4</b></td><td class="hint">script JavaScript</td></tr><tr><td><b>Bootstrap 3.3.7</b></td><td class="hint">script JavaScript</td></tr><tr><td><b>Lodash 4.17.15</b></td><td class="hint">script JavaScript</td></tr>
+        </table>
+        
+      </div>
+
+      
+      <div class="info-box">
+        <h3>Cookies</h3>
+        <table class="table table-sm">
+          <thead><tr><th>Nom</th><th>Secure</th><th>HttpOnly</th><th>SameSite</th></tr></thead>
+          
+          <tr><td class="mono">PHPSESSID</td><td>non</td><td>non</td><td>non défini</td></tr>
+          
+          <tr><td class="mono">langue</td><td>non</td><td>non</td><td>non défini</td></tr>
+          
+        </table>
+      </div>
+      
+    </div>
+  </div>
+
+  <div class="tab-panel" data-panel="entetes">
+    <h2 class="print-only">En-têtes HTTP</h2>
+    <table class="table table-sm headers">
+      
+      <tr ><td class="mono nowrap">Server</td><td class="mono break">Apache/2.4.29 (Ubuntu)</td></tr>
+      
+      <tr ><td class="mono nowrap">Date</td><td class="mono break">Fri, 04 Dec 2026 10:57:34 GMT</td></tr>
+      
+      <tr ><td class="mono nowrap">Content-Type</td><td class="mono break">text/html; charset=utf-8</td></tr>
+      
+      <tr ><td class="mono nowrap">Content-Length</td><td class="mono break">1109</td></tr>
+      
+      <tr ><td class="mono nowrap">Set-Cookie</td><td class="mono break">PHPSESSID=d3m0s3ss10n1d; Path=/, langue=fr; Path=/</td></tr>
+      
+      <tr ><td class="mono nowrap">X-Powered-By</td><td class="mono break">PHP/7.2.24</td></tr>
+      
+      <tr ><td class="mono nowrap">Connection</td><td class="mono break">close</td></tr>
+      
+    </table>
+    <p class="hint pad">En bleu : en-têtes de sécurité.</p>
+  </div>
+</section>
+
+<p class="note">Scan automatique et passif. Certaines alertes sont à vérifier à la main, et un scan sans alerte ne garantit pas que le site est sécurisé.</p>
+
+    </main>
+  </div>
+</div>
+</body>
+</html>

@@ -32,6 +32,11 @@ class Config:
     # contact affiche dans /.well-known/security.txt
     SECURITY_CONTACT = os.environ.get("WEBSENTINEL_CONTACT", "mailto:securite@exemple.ma")
 
+    # utilise seulement par scripts/build_demo.py (demo statique GitHub Pages)
+    STATIC_DEMO = False
+    DEMO_REPO_URL = ""
+    DEMO_SCAN_URL = ""
+
     SESSION_COOKIE_NAME = "ws_session"
     SESSION_COOKIE_HTTPONLY = True
     SESSION_COOKIE_SAMESITE = "Lax"

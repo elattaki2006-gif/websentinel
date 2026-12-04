@@ -7,13 +7,14 @@
   <section class="card">
     <div class="card-head"><h2>Nouveau scan</h2></div>
     <div class="card-body">
-      <form method="post" action="{{ url_for('main.start_scan') }}" novalidate data-scan-form>
-        <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+      <form method="{{ 'get' if static_demo else 'post' }}" action="{{ url_for('main.start_scan') }}" novalidate data-scan-form>
+        {% if not static_demo %}<input type="hidden" name="csrf_token" value="{{ csrf_token() }}">{% endif %}
 
         <label class="label" for="url">URL du site</label>
         <div class="input-row">
           <input class="input{% if error %} input-error{% endif %}" id="url" name="url" type="text" inputmode="url"
-                 autocomplete="url" spellcheck="false" placeholder="ex : https://monsite.ma" value="{{ url }}"
+                 autocomplete="url" spellcheck="false" placeholder="ex : https://monsite.ma"
+                 {% if static_demo %}value="{{ demo_scan_url }}" readonly{% else %}value="{{ url }}"{% endif %}
                  maxlength="2048" required {% if error %}aria-invalid="true" aria-describedby="scan-error"{% endif %}>
           <button type="submit" class="btn btn-primary" data-submit>Lancer le scan</button>
         </div>
@@ -31,6 +32,7 @@
         </label>
       </form>
       <p class="note">Le scan est passif : aucune attaque n'est envoyée au site (pas d'injection, pas de brute force).</p>
+      {% if static_demo %}<p class="note">Dans la démo, le bouton rejoue le vrai scan du site vulnérable fourni dans le dossier <code>demo/</code>, lancé en local.</p>{% endif %}
     </div>
   </section>
 

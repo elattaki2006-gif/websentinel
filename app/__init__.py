@@ -39,7 +39,12 @@ def create_app(config_object: str | type = "config.Config") -> Flask:
 
     @app.context_processor
     def globals_for_templates():
-        return {"allow_private": app.config["ALLOW_PRIVATE_TARGETS"]}
+        return {
+            "allow_private": app.config["ALLOW_PRIVATE_TARGETS"],
+            "static_demo": app.config.get("STATIC_DEMO", False),
+            "demo_repo_url": app.config.get("DEMO_REPO_URL", ""),
+            "demo_scan_url": app.config.get("DEMO_SCAN_URL", ""),
+        }
 
     @app.errorhandler(HTTPException)
     def http_error(exc: HTTPException):

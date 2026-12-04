@@ -15,15 +15,17 @@
     {% if scans %}
     <div class="head-tools">
       <input type="search" class="input input-sm" placeholder="Filtrer par URL" data-search aria-label="Filtrer par URL">
+      {% if not static_demo %}
       <form method="post" action="{{ url_for('main.clear_history') }}" class="inline" data-confirm="Supprimer tout l'historique ?">
         <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
         <button type="submit" class="btn btn-danger btn-sm">Vider l'historique</button>
       </form>
+      {% endif %}
     </div>
     {% endif %}
   </div>
   {% if scans %}
-    {% set with_actions = True %}
+    {% set with_actions = not static_demo %}
     {% set searchable = True %}
     {% include "_scan_table.html" %}
   {% else %}

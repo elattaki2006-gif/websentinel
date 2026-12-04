@@ -7,6 +7,7 @@
   <link rel="icon" href="{{ url_for('static', filename='img/favicon.svg') }}" type="image/svg+xml">
   <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
   <script src="{{ url_for('static', filename='js/app.js') }}" defer></script>
+  {% if static_demo %}<script src="{{ url_for('static', filename='js/demo.js') }}" defer></script>{% endif %}
 </head>
 <body>
 {% set endpoint = request.endpoint or '' %}
@@ -43,10 +44,18 @@
   <div class="main">
     <header class="topbar">
       <div class="topbar-title">{% block page_title %}{% endblock %}</div>
-      {% if allow_private %}
+      {% if static_demo %}
+      <span class="tag tag-blue">Démo</span>
+      {% elif allow_private %}
       <span class="tag tag-warn" title="Les adresses locales (127.0.0.1, 192.168.x.x) sont autorisées">Mode local</span>
       {% endif %}
     </header>
+    {% if static_demo %}
+    <div class="demo-banner">
+      Version de démo hébergée sur GitHub Pages : les rapports viennent de vrais scans, mais le scanner a besoin
+      d'un serveur Python pour tourner. Pour l'utiliser sur un vrai site, voir le <a href="{{ demo_repo_url }}">code source</a>.
+    </div>
+    {% endif %}
 
     <main class="content" id="contenu">
       {% with messages = get_flashed_messages() %}

@@ -1,0 +1,572 @@
+{
+  "version": "1.0",
+  "target": {
+    "input": "http://127.0.0.1:8081",
+    "url": "http://127.0.0.1:8081/",
+    "final_url": "http://127.0.0.1:8081/",
+    "host": "127.0.0.1",
+    "ips": [
+      "127.0.0.1"
+    ]
+  },
+  "profile": "quick",
+  "started_at": "2026-12-04T10:57:32+00:00",
+  "finished_at": "2026-12-04T10:57:32+00:00",
+  "duration": 0.01,
+  "score": {
+    "value": 0,
+    "grade": "F",
+    "label": "Critique",
+    "penalty": 136,
+    "capped_by": null
+  },
+  "counts": {
+    "critical": 0,
+    "high": 3,
+    "medium": 8,
+    "low": 9,
+    "info": 2,
+    "passed": 0,
+    "problems": 22
+  },
+  "categories": [
+    {
+      "id": "tls",
+      "label": "HTTPS et certificat",
+      "passed": 0,
+      "failed": 1,
+      "worst": "high",
+      "skipped": false
+    },
+    {
+      "id": "headers",
+      "label": "En-têtes de sécurité",
+      "passed": 0,
+      "failed": 6,
+      "worst": "medium",
+      "skipped": false
+    },
+    {
+      "id": "cookies",
+      "label": "Cookies",
+      "passed": 0,
+      "failed": 2,
+      "worst": "medium",
+      "skipped": false
+    },
+    {
+      "id": "disclosure",
+      "label": "Fuites d'informations",
+      "passed": 0,
+      "failed": 4,
+      "worst": "medium",
+      "skipped": false
+    },
+    {
+      "id": "content",
+      "label": "Contenu de la page",
+      "passed": 0,
+      "failed": 9,
+      "worst": "high",
+      "skipped": false
+    }
+  ],
+  "findings": [
+    {
+      "check_id": "content.form_plain",
+      "title": "Mot de passe envoyé sans chiffrement",
+      "category": "content",
+      "severity": "high",
+      "passed": false,
+      "description": "Un formulaire contenant un champ mot de passe est soumis vers une adresse HTTP.",
+      "impact": "Les identifiants des utilisateurs circulent en clair et peuvent être interceptés.",
+      "recommendation": "Soumettre tous les formulaires vers une adresse HTTPS.",
+      "evidence": "<form method=\"GET\" action=\"/connexion\">",
+      "fix": "",
+      "owasp": "A02:2021 Cryptographic Failures",
+      "references": [
+        "https://cheatsheetseries.owasp.org/cheatsheets/Authentication_Cheat_Sheet.html"
+      ],
+      "severity_label": "Élevée",
+      "category_label": "Contenu de la page"
+    },
+    {
+      "check_id": "content.secrets",
+      "title": "Secrets visibles dans le code source de la page",
+      "category": "content",
+      "severity": "high",
+      "passed": false,
+      "description": "Le HTML ou le JavaScript envoyé au navigateur contient des valeurs qui ressemblent à des clés ou mots de passe.",
+      "impact": "Tout visiteur peut lire ces valeurs (clic droit, Afficher le code source) et les réutiliser.",
+      "recommendation": "Retirer les secrets du code client, les conserver côté serveur (variables d'environnement) et révoquer immédiatement ceux qui ont été exposés.",
+      "evidence": "Identifiant de clé AWS : AKIA************LE\nValeur sensible codée en dur : api_key: \"demo************ef\"",
+      "fix": "",
+      "owasp": "A02:2021 Cryptographic Failures",
+      "references": [
+        "https://cheatsheetseries.owasp.org/cheatsheets/Secrets_Management_Cheat_Sheet.html"
+      ],
+      "severity_label": "Élevée",
+      "category_label": "Contenu de la page"
+    },
+    {
+      "check_id": "tls.no_https",
+      "title": "Aucun chiffrement HTTPS",
+      "category": "tls",
+      "severity": "high",
+      "passed": false,
+      "description": "Le site n'est disponible qu'en HTTP : aucune donnée échangée n'est chiffrée.",
+      "impact": "Identifiants, cookies et formulaires circulent en clair. Les navigateurs affichent le site comme « Non sécurisé ».",
+      "recommendation": "Installer un certificat TLS (gratuit avec Let's Encrypt et certbot), puis rediriger HTTP vers HTTPS.",
+      "evidence": "Connexion HTTPS impossible sur https://127.0.0.1/",
+      "fix": "sudo certbot --nginx -d exemple.fr -d www.exemple.fr",
+      "owasp": "A02:2021 Cryptographic Failures",
+      "references": [
+        "https://cheatsheetseries.owasp.org/cheatsheets/Transport_Layer_Security_Cheat_Sheet.html",
+        "https://ssl-config.mozilla.org/",
+        "https://letsencrypt.org/fr/getting-started/"
+      ],
+      "severity_label": "Élevée",
+      "category_label": "HTTPS et certificat"
+    },
+    {
+      "check_id": "content.form_get",
+      "title": "Mot de passe transmis dans l'URL",
+      "category": "content",
+      "severity": "medium",
+      "passed": false,
+      "description": "Un formulaire de connexion utilise la méthode GET.",
+      "impact": "Le mot de passe apparaît dans l'adresse : il est conservé dans l'historique du navigateur, les journaux du serveur et des proxys, et peut fuiter via l'en-tête Referer.",
+      "recommendation": "Utiliser method=\"post\" pour tout formulaire contenant des données sensibles.",
+      "evidence": "<form method=\"GET\" action=\"/connexion\">",
+      "fix": "<form method=\"post\" action=\"/connexion\">",
+      "owasp": "A07:2021 Identification and Authentication Failures",
+      "references": [
+        "https://owasp.org/www-community/vulnerabilities/Information_exposure_through_query_strings_in_url"
+      ],
+      "severity_label": "Moyenne",
+      "category_label": "Contenu de la page"
+    },
+    {
+      "check_id": "content.lib.jquery",
+      "title": "jQuery 1.12.4 comporte des vulnérabilités connues",
+      "category": "content",
+      "severity": "medium",
+      "passed": false,
+      "description": "Version détectée : 1.12.4. Problème connu : CVE-2020-11022 et CVE-2020-11023 : injection de script (XSS) via les fonctions de manipulation du HTML.",
+      "impact": "Une bibliothèque vulnérable peut être exploitée sans faille dans le code du site lui-même.",
+      "recommendation": "Mettre à jour vers 3.5.0 au minimum, puis tester le site.",
+      "evidence": "http://127.0.0.1:8081/static/js/jquery-1.12.4.min.js",
+      "fix": "npm outdated\nnpm update\nnpm audit",
+      "owasp": "A06:2021 Vulnerable and Outdated Components",
+      "references": [
+        "https://owasp.org/Top10/A06_2021-Vulnerable_and_Outdated_Components/",
+        "https://retirejs.github.io/retire.js/"
+      ],
+      "severity_label": "Moyenne",
+      "category_label": "Contenu de la page"
+    },
+    {
+      "check_id": "content.lib.bootstrap",
+      "title": "Bootstrap 3.3.7 comporte des vulnérabilités connues",
+      "category": "content",
+      "severity": "medium",
+      "passed": false,
+      "description": "Version détectée : 3.3.7. Problème connu : CVE-2019-8331 : XSS via les attributs des infobulles (tooltip, popover).",
+      "impact": "Une bibliothèque vulnérable peut être exploitée sans faille dans le code du site lui-même.",
+      "recommendation": "Mettre à jour vers 3.4.1 ou 4.3.1 au minimum, puis tester le site.",
+      "evidence": "https://cdnjs.cloudflare.com/ajax/libs/twitter-bootstrap/3.3.7/css/bootstrap.min.css",
+      "fix": "npm outdated\nnpm update\nnpm audit",
+      "owasp": "A06:2021 Vulnerable and Outdated Components",
+      "references": [
+        "https://owasp.org/Top10/A06_2021-Vulnerable_and_Outdated_Components/",
+        "https://retirejs.github.io/retire.js/"
+      ],
+      "severity_label": "Moyenne",
+      "category_label": "Contenu de la page"
+    },
+    {
+      "check_id": "content.lib.lodash",
+      "title": "Lodash 4.17.15 comporte des vulnérabilités connues",
+      "category": "content",
+      "severity": "medium",
+      "passed": false,
+      "description": "Version détectée : 4.17.15. Problème connu : CVE-2021-23337 : injection de commande via la fonction template().",
+      "impact": "Une bibliothèque vulnérable peut être exploitée sans faille dans le code du site lui-même.",
+      "recommendation": "Mettre à jour vers 4.17.21 au minimum, puis tester le site.",
+      "evidence": "https://cdnjs.cloudflare.com/ajax/libs/lodash.js/4.17.15/lodash.min.js",
+      "fix": "npm outdated\nnpm update\nnpm audit",
+      "owasp": "A06:2021 Vulnerable and Outdated Components",
+      "references": [
+        "https://owasp.org/Top10/A06_2021-Vulnerable_and_Outdated_Components/",
+        "https://retirejs.github.io/retire.js/"
+      ],
+      "severity_label": "Moyenne",
+      "category_label": "Contenu de la page"
+    },
+    {
+      "check_id": "cookies.httponly",
+      "title": "Cookie de session lisible par JavaScript",
+      "category": "cookies",
+      "severity": "medium",
+      "passed": false,
+      "description": "L'attribut HttpOnly manque sur un cookie qui semble porter une session.",
+      "impact": "Une faille XSS suffit à voler la session de l'utilisateur via document.cookie.",
+      "recommendation": "Ajouter HttpOnly aux cookies d'authentification (session.cookie_httponly = 1 en PHP).",
+      "evidence": "PHPSESSID : sans Secure, sans HttpOnly, sans SameSite",
+      "fix": "# PHP (php.ini)\nsession.cookie_httponly = 1\nsession.cookie_secure = 1\nsession.cookie_samesite = \"Lax\"",
+      "owasp": "A07:2021 Identification and Authentication Failures",
+      "references": [
+        "https://developer.mozilla.org/fr/docs/Web/HTTP/Cookies",
+        "https://cheatsheetseries.owasp.org/cheatsheets/Session_Management_Cheat_Sheet.html"
+      ],
+      "severity_label": "Moyenne",
+      "category_label": "Cookies"
+    },
+    {
+      "check_id": "disclosure.debug",
+      "title": "Messages d'erreur détaillés visibles",
+      "category": "disclosure",
+      "severity": "medium",
+      "passed": false,
+      "description": "La page inexistante affiche une trace d'erreur Python.",
+      "impact": "Les traces d'erreur révèlent chemins de fichiers, requêtes SQL, versions et parfois des secrets. Une console de débogage active permet d'exécuter du code.",
+      "recommendation": "Désactiver le mode debug en production et afficher une page d'erreur générique ; journaliser les détails côté serveur uniquement.",
+      "evidence": "http://127.0.0.1:8081/websentinel-ad3aa6cf17 (HTTP 404)\n... html> Internal error Traceback (most recent call last): File \"/var/www/atlas/app.py\", line 42, in handle product = db.execute(\"SELECT * FROM products WHERE slug = '%s'\" % slug) sqlite3.OperationalError: no such tabl ...",
+      "fix": "# Django\nDEBUG = False\n\n# Flask\napp.run(debug=False)\n\n# PHP (php.ini)\ndisplay_errors = Off\nlog_errors = On",
+      "owasp": "A05:2021 Security Misconfiguration",
+      "references": [
+        "https://owasp.org/www-community/Improper_Error_Handling"
+      ],
+      "severity_label": "Moyenne",
+      "category_label": "Fuites d'informations"
+    },
+    {
+      "check_id": "headers.csp",
+      "title": "Aucune Content Security Policy",
+      "category": "headers",
+      "severity": "medium",
+      "passed": false,
+      "description": "Le serveur ne déclare pas quelles sources de scripts, styles et images sont autorisées.",
+      "impact": "En cas de faille XSS, le navigateur exécute n'importe quel script injecté. La CSP est la principale défense en profondeur contre ces attaques.",
+      "recommendation": "Définir une CSP restrictive, en commençant par le mode Report-Only pour la mettre au point.",
+      "evidence": "Content-Security-Policy : absent",
+      "fix": "# Point de départ strict, à adapter aux ressources réellement utilisées\nContent-Security-Policy: default-src 'self'; script-src 'self'; object-src 'none'; base-uri 'self'; frame-ancestors 'none'; form-action 'self'",
+      "owasp": "A05:2021 Security Misconfiguration",
+      "references": [
+        "https://developer.mozilla.org/fr/docs/Web/HTTP/Headers/Content-Security-Policy",
+        "https://cheatsheetseries.owasp.org/cheatsheets/Content_Security_Policy_Cheat_Sheet.html"
+      ],
+      "severity_label": "Moyenne",
+      "category_label": "En-têtes de sécurité"
+    },
+    {
+      "check_id": "headers.clickjacking",
+      "title": "Site intégrable dans une page tierce (clickjacking)",
+      "category": "headers",
+      "severity": "medium",
+      "passed": false,
+      "description": "Ni X-Frame-Options ni frame-ancestors ne sont définis.",
+      "impact": "Un site malveillant peut afficher ce site dans une iframe invisible et piéger l'utilisateur pour qu'il clique sur des boutons à son insu.",
+      "recommendation": "Ajouter X-Frame-Options: DENY ou la directive CSP frame-ancestors 'none'.",
+      "evidence": "X-Frame-Options : absent",
+      "fix": "# Nginx\nadd_header X-Frame-Options \"DENY\" always;\n\n# Apache\nHeader always set X-Frame-Options \"DENY\"",
+      "owasp": "A05:2021 Security Misconfiguration",
+      "references": [
+        "https://developer.mozilla.org/fr/docs/Web/HTTP/Headers/X-Frame-Options",
+        "https://owasp.org/www-community/attacks/Clickjacking"
+      ],
+      "severity_label": "Moyenne",
+      "category_label": "En-têtes de sécurité"
+    },
+    {
+      "check_id": "content.csrf",
+      "title": "Formulaire sans jeton anti-CSRF apparent",
+      "category": "content",
+      "severity": "low",
+      "passed": false,
+      "description": "Aucun champ caché de type jeton CSRF n'a été trouvé dans ce formulaire POST. La protection peut exister ailleurs (en-tête, cookie SameSite) : vérification manuelle conseillée.",
+      "impact": "Un site tiers pourrait faire soumettre ce formulaire par un utilisateur connecté, à son insu.",
+      "recommendation": "Ajouter un jeton aléatoire par session, vérifié côté serveur à chaque requête POST.",
+      "evidence": "<form method=\"POST\" action=\"/newsletter\">",
+      "fix": "<input type=\"hidden\" name=\"csrf_token\" value=\"{{ csrf_token() }}\">",
+      "owasp": "A01:2021 Broken Access Control",
+      "references": [
+        "https://cheatsheetseries.owasp.org/cheatsheets/Cross-Site_Request_Forgery_Prevention_Cheat_Sheet.html"
+      ],
+      "severity_label": "Faible",
+      "category_label": "Contenu de la page"
+    },
+    {
+      "check_id": "content.sri",
+      "title": "Ressources tierces sans contrôle d'intégrité (SRI)",
+      "category": "content",
+      "severity": "low",
+      "passed": false,
+      "description": "2 script(s) ou feuille(s) de style d'un autre domaine sont chargés sans attribut integrity.",
+      "impact": "Si le CDN est compromis, le code malveillant s'exécute directement sur ce site (attaque de la chaîne d'approvisionnement).",
+      "recommendation": "Ajouter les attributs integrity et crossorigin aux ressources servies par un CDN.",
+      "evidence": "https://cdnjs.cloudflare.com/ajax/libs/lodash.js/4.17.15/lodash.min.js\nhttps://cdnjs.cloudflare.com/ajax/libs/twitter-bootstrap/3.3.7/css/bootstrap.min.css",
+      "fix": "<script src=\"https://cdn.exemple.com/lib.min.js\"\n        integrity=\"sha384-...\" crossorigin=\"anonymous\"></script>",
+      "owasp": "A08:2021 Software and Data Integrity Failures",
+      "references": [
+        "https://developer.mozilla.org/fr/docs/Web/Security/Subresource_Integrity"
+      ],
+      "severity_label": "Faible",
+      "category_label": "Contenu de la page"
+    },
+    {
+      "check_id": "content.comments",
+      "title": "Commentaires HTML révélant des informations internes",
+      "category": "content",
+      "severity": "low",
+      "passed": false,
+      "description": "1 commentaire(s) du code source mentionnent des éléments sensibles (identifiants, tâches, débogage).",
+      "impact": "Les commentaires sont envoyés à chaque visiteur et renseignent un attaquant sur le fonctionnement interne.",
+      "recommendation": "Supprimer les commentaires de développement lors de la mise en production (minification).",
+      "evidence": "<!-- TODO: supprimer le compte de test avant la mise en ligne (login: admin / mdp: admi**23) -->",
+      "fix": "",
+      "owasp": "A05:2021 Security Misconfiguration",
+      "references": [
+        "https://owasp.org/www-project-web-security-testing-guide/latest/4-Web_Application_Security_Testing/01-Information_Gathering/05-Review_Web_Page_Content_for_Information_Leakage"
+      ],
+      "severity_label": "Faible",
+      "category_label": "Contenu de la page"
+    },
+    {
+      "check_id": "cookies.samesite",
+      "title": "Cookies sans attribut SameSite",
+      "category": "cookies",
+      "severity": "low",
+      "passed": false,
+      "description": "Le comportement dépend du navigateur (Lax par défaut sur les plus récents).",
+      "impact": "Protection CSRF non garantie sur tous les navigateurs.",
+      "recommendation": "Déclarer explicitement SameSite=Lax (ou Strict pour les cookies sensibles).",
+      "evidence": "PHPSESSID : sans Secure, sans HttpOnly, sans SameSite\nlangue : sans Secure, sans HttpOnly, sans SameSite",
+      "fix": "",
+      "owasp": "A01:2021 Broken Access Control",
+      "references": [
+        "https://developer.mozilla.org/fr/docs/Web/HTTP/Cookies",
+        "https://cheatsheetseries.owasp.org/cheatsheets/Session_Management_Cheat_Sheet.html"
+      ],
+      "severity_label": "Faible",
+      "category_label": "Cookies"
+    },
+    {
+      "check_id": "disclosure.server",
+      "title": "Version du serveur web exposée",
+      "category": "disclosure",
+      "severity": "low",
+      "passed": false,
+      "description": "L'en-tête Server indique le logiciel et sa version exacte.",
+      "impact": "Un attaquant peut rechercher directement les vulnérabilités connues (CVE) de cette version et cibler ses attaques.",
+      "recommendation": "Masquer la version dans la configuration du serveur.",
+      "evidence": "Server : Apache/2.4.29 (Ubuntu)",
+      "fix": "# Nginx\nserver_tokens off;\n\n# Apache\nServerTokens Prod\nServerSignature Off",
+      "owasp": "A05:2021 Security Misconfiguration",
+      "references": [
+        "https://owasp.org/www-project-web-security-testing-guide/latest/4-Web_Application_Security_Testing/01-Information_Gathering/02-Fingerprint_Web_Server"
+      ],
+      "severity_label": "Faible",
+      "category_label": "Fuites d'informations"
+    },
+    {
+      "check_id": "disclosure.tech_headers",
+      "title": "En-têtes révélant la technologie du site",
+      "category": "disclosure",
+      "severity": "low",
+      "passed": false,
+      "description": "Le serveur annonce le langage ou le framework utilisé, parfois avec sa version.",
+      "impact": "Facilite la phase de reconnaissance d'un attaquant.",
+      "recommendation": "Supprimer ces en-têtes dans la configuration de l'application ou du serveur.",
+      "evidence": "X-Powered-By : PHP/7.2.24",
+      "fix": "# PHP (php.ini)\nexpose_php = Off\n\n# Express (Node.js)\napp.disable('x-powered-by');\n\n# Nginx (proxy)\nproxy_hide_header X-Powered-By;",
+      "owasp": "A05:2021 Security Misconfiguration",
+      "references": [
+        "https://owasp.org/www-project-secure-headers/"
+      ],
+      "severity_label": "Faible",
+      "category_label": "Fuites d'informations"
+    },
+    {
+      "check_id": "disclosure.generator",
+      "title": "Version du CMS affichée dans le code HTML",
+      "category": "disclosure",
+      "severity": "low",
+      "passed": false,
+      "description": "La balise meta generator indique le CMS et sa version.",
+      "impact": "Permet d'identifier instantanément un CMS non mis à jour.",
+      "recommendation": "Retirer la balise generator et maintenir le CMS à jour.",
+      "evidence": "<meta name=\"generator\" content=\"WordPress 5.2.1\">",
+      "fix": "// WordPress (functions.php)\nremove_action('wp_head', 'wp_generator');",
+      "owasp": "A05:2021 Security Misconfiguration",
+      "references": [],
+      "severity_label": "Faible",
+      "category_label": "Fuites d'informations"
+    },
+    {
+      "check_id": "headers.nosniff",
+      "title": "En-tête X-Content-Type-Options absent",
+      "category": "headers",
+      "severity": "low",
+      "passed": false,
+      "description": "Le navigateur peut deviner le type d'un fichier au lieu de respecter celui déclaré.",
+      "impact": "Un fichier téléversé (image, texte) peut être interprété comme un script.",
+      "recommendation": "Envoyer X-Content-Type-Options: nosniff sur toutes les réponses.",
+      "evidence": "X-Content-Type-Options : absent",
+      "fix": "# Nginx\nadd_header X-Content-Type-Options \"nosniff\" always;\n\n# Apache\nHeader always set X-Content-Type-Options \"nosniff\"",
+      "owasp": "A05:2021 Security Misconfiguration",
+      "references": [
+        "https://developer.mozilla.org/fr/docs/Web/HTTP/Headers/X-Content-Type-Options"
+      ],
+      "severity_label": "Faible",
+      "category_label": "En-têtes de sécurité"
+    },
+    {
+      "check_id": "headers.referrer",
+      "title": "Politique de référent absente ou trop ouverte",
+      "category": "headers",
+      "severity": "low",
+      "passed": false,
+      "description": "L'adresse complète des pages peut être transmise aux sites externes via l'en-tête Referer.",
+      "impact": "Des paramètres sensibles présents dans les URL (jetons, identifiants) peuvent fuiter vers des tiers.",
+      "recommendation": "Utiliser Referrer-Policy: strict-origin-when-cross-origin.",
+      "evidence": "Referrer-Policy : absent",
+      "fix": "# Nginx\nadd_header Referrer-Policy \"strict-origin-when-cross-origin\" always;",
+      "owasp": "A05:2021 Security Misconfiguration",
+      "references": [
+        "https://developer.mozilla.org/fr/docs/Web/HTTP/Headers/Referrer-Policy"
+      ],
+      "severity_label": "Faible",
+      "category_label": "En-têtes de sécurité"
+    },
+    {
+      "check_id": "headers.permissions",
+      "title": "Permissions-Policy absente",
+      "category": "headers",
+      "severity": "info",
+      "passed": false,
+      "description": "Aucune restriction n'est posée sur la caméra, le micro, la géolocalisation, etc.",
+      "impact": "Un script tiers compromis pourrait demander l'accès à ces fonctionnalités.",
+      "recommendation": "Désactiver les fonctionnalités inutilisées.",
+      "evidence": "Permissions-Policy : absent",
+      "fix": "add_header Permissions-Policy \"camera=(), microphone=(), geolocation=(), payment=()\" always;",
+      "owasp": "A05:2021 Security Misconfiguration",
+      "references": [
+        "https://developer.mozilla.org/fr/docs/Web/HTTP/Headers/Permissions-Policy"
+      ],
+      "severity_label": "Information",
+      "category_label": "En-têtes de sécurité"
+    },
+    {
+      "check_id": "headers.coop",
+      "title": "Cross-Origin-Opener-Policy absente",
+      "category": "headers",
+      "severity": "info",
+      "passed": false,
+      "description": "Les fenêtres ouvertes par d'autres sites peuvent garder une référence vers celle-ci.",
+      "impact": "Facilite certaines attaques par canal auxiliaire (XS-Leaks).",
+      "recommendation": "Envoyer Cross-Origin-Opener-Policy: same-origin si le site n'utilise pas de pop-ups tierces.",
+      "evidence": "Cross-Origin-Opener-Policy : absent",
+      "fix": "add_header Cross-Origin-Opener-Policy \"same-origin\" always;",
+      "owasp": "A05:2021 Security Misconfiguration",
+      "references": [
+        "https://developer.mozilla.org/fr/docs/Web/HTTP/Headers/Cross-Origin-Opener-Policy"
+      ],
+      "severity_label": "Information",
+      "category_label": "En-têtes de sécurité"
+    }
+  ],
+  "passed": [],
+  "skipped": [],
+  "info": {
+    "status": 200,
+    "response_time_ms": 6,
+    "tls_verified": true,
+    "redirects": [],
+    "headers": [
+      [
+        "Server",
+        "Apache/2.4.29 (Ubuntu)"
+      ],
+      [
+        "Date",
+        "Fri, 04 Dec 2026 10:57:32 GMT"
+      ],
+      [
+        "Content-Type",
+        "text/html; charset=utf-8"
+      ],
+      [
+        "Content-Length",
+        "1109"
+      ],
+      [
+        "Set-Cookie",
+        "PHPSESSID=d3m0s3ss10n1d; Path=/, langue=fr; Path=/"
+      ],
+      [
+        "X-Powered-By",
+        "PHP/7.2.24"
+      ],
+      [
+        "Connection",
+        "close"
+      ]
+    ],
+    "security_headers": [
+      "content-security-policy",
+      "cross-origin-opener-policy",
+      "permissions-policy",
+      "referrer-policy",
+      "strict-transport-security",
+      "x-content-type-options",
+      "x-frame-options"
+    ],
+    "tls": null,
+    "technologies": [
+      {
+        "name": "Apache/2.4.29 (Ubuntu)",
+        "source": "en-tête Server"
+      },
+      {
+        "name": "PHP/7.2.24",
+        "source": "en-tête X-Powered-By"
+      },
+      {
+        "name": "PHP",
+        "source": "cookie PHPSESSID"
+      },
+      {
+        "name": "WordPress 5.2.1",
+        "source": "balise meta generator"
+      },
+      {
+        "name": "jQuery 1.12.4",
+        "source": "script JavaScript"
+      },
+      {
+        "name": "Bootstrap 3.3.7",
+        "source": "script JavaScript"
+      },
+      {
+        "name": "Lodash 4.17.15",
+        "source": "script JavaScript"
+      }
+    ],
+    "cookies": [
+      {
+        "name": "PHPSESSID",
+        "secure": false,
+        "httponly": false,
+        "samesite": "non défini"
+      },
+      {
+        "name": "langue",
+        "secure": false,
+        "httponly": false,
+        "samesite": "non défini"
+      }
+    ],
+    "allowed_methods": null
+  }
+}
