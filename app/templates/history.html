@@ -1,0 +1,33 @@
+{% extends "base.html" %}
+{% block title %}Historique - WebSentinel{% endblock %}
+{% block page_title %}Historique{% endblock %}
+{% block content %}
+
+<div class="stats-row">
+  <div class="stat"><span class="stat-label">Scans terminés</span><span class="stat-value">{{ stats.total }}</span></div>
+  <div class="stat"><span class="stat-label">Sites différents</span><span class="stat-value">{{ stats.hosts }}</span></div>
+  <div class="stat"><span class="stat-label">Score moyen</span><span class="stat-value">{{ stats.average if stats.average is not none else '-' }}<small>/100</small></span></div>
+</div>
+
+<section class="card">
+  <div class="card-head">
+    <h2>Tous les scans</h2>
+    {% if scans %}
+    <div class="head-tools">
+      <input type="search" class="input input-sm" placeholder="Filtrer par URL" data-search aria-label="Filtrer par URL">
+      <form method="post" action="{{ url_for('main.clear_history') }}" class="inline" data-confirm="Supprimer tout l'historique ?">
+        <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+        <button type="submit" class="btn btn-danger btn-sm">Vider l'historique</button>
+      </form>
+    </div>
+    {% endif %}
+  </div>
+  {% if scans %}
+    {% set with_actions = True %}
+    {% set searchable = True %}
+    {% include "_scan_table.html" %}
+  {% else %}
+    <p class="empty">L'historique est vide. <a href="{{ url_for('main.index') }}">Lancer un scan</a></p>
+  {% endif %}
+</section>
+{% endblock %}

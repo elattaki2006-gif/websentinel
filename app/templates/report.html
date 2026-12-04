@@ -1,0 +1,238 @@
+{% extends "base.html" %}
+{% set score = report.score %}
+{% set counts = report.counts %}
+{% set info = report.info %}
+{% block title %}Résultat {{ scan.host }} ({{ score.grade }}) - WebSentinel{% endblock %}
+{% block page_title %}<a href="{{ url_for('main.history') }}" class="crumb">Historique</a> / Résultat du scan{% endblock %}
+{% block content %}
+
+<section class="card">
+  <div class="card-body report-top">
+    <div>
+      <div class="url-big">{{ report.target.final_url }}</div>
+      <div class="meta">
+        <span>Date : <b>{{ report.started_at|date_fr }}</b></span>
+        <span>Durée : <b>{{ '%.1f'|format(report.duration)|replace('.', ',') }} s</b></span>
+        <span>Type : <b>{{ 'complet' if report.profile == 'full' else 'rapide' }}</b></span>
+        <span>IP : <b class="mono">{{ report.target.ips|join(', ') }}</b></span>
+      </div>
+    </div>
+    <div class="actions no-print">
+      <a class="btn" href="{{ url_for('main.export_json', scan_id=scan.id) }}">Export JSON</a>
+      <button type="button" class="btn" data-print>Imprimer / PDF</button>
+      <a class="btn btn-primary" href="{{ url_for('main.index', url=report.target.input) }}">Relancer</a>
+    </div>
+  </div>
+</section>
+
+<div class="stats-row">
+  <div class="stat stat-grade">
+    <span class="grade-box {{ score.grade|grade_class }}">{{ score.grade }}</span>
+    <div>
+      <span class="stat-label">Note</span>
+      <span class="stat-sub">{{ score.label }}</span>
+    </div>
+  </div>
+  <div class="stat">
+    <span class="stat-label">Score</span>
+    <span class="stat-value">{{ score.value }}<small>/100</small></span>
+    <span class="mini-bar"><span class="{{ score.grade|grade_class }}-bg" data-width="{{ score.value }}"></span></span>
+    {% if previous %}
+      {% set delta = score.value - previous.score %}
+      <span class="stat-sub">scan précédent : {{ previous.score }} (<span class="{{ 'text-green' if delta > 0 else ('text-red' if delta < 0 else '') }}">{{ '+' if delta > 0 }}{{ delta }}</span>)</span>
+    {% endif %}
+  </div>
+  <div class="stat">
+    <span class="stat-label">Alertes</span>
+    <span class="stat-value">{{ counts.problems }}</span>
+    <span class="stat-sub">{{ counts.critical }} critique(s), {{ counts.high }} élevée(s)</span>
+  </div>
+  <div class="stat">
+    <span class="stat-label">Contrôles OK</span>
+    <span class="stat-value text-green">{{ counts.passed }}</span>
+    <span class="stat-sub">sur {{ counts.passed + counts.problems }} contrôles</span>
+  </div>
+</div>
+
+{% if score.capped_by %}
+<div class="alert alert-info">Note limitée à {{ score.grade }} à cause d'au moins une alerte de gravité « {{ severities.LABELS[score.capped_by]|lower }} » (voir la documentation).</div>
+{% endif %}
+
+<div class="grid grid-half">
+  <section class="card">
+    <div class="card-head"><h2>Alertes par gravité</h2></div>
+    <div class="card-body">
+      {% set max_count = [counts.critical, counts.high, counts.medium, counts.low, counts.info, 1]|max %}
+      <table class="bars">
+        {% for sev in severities.ALL %}
+        <tr>
+          <td class="bars-label"><span class="tag tag-{{ sev }}">{{ severities.LABELS[sev] }}</span></td>
+          <td class="bars-track"><span class="bars-fill fill-{{ sev }}" data-width="{{ (100 * counts[sev] / max_count)|round(1) }}"></span></td>
+          <td class="bars-count">{{ counts[sev] }}</td>
+        </tr>
+        {% endfor %}
+      </table>
+    </div>
+  </section>
+
+  <section class="card">
+    <div class="card-head"><h2>Résultats par module</h2></div>
+    <table class="table table-sm">
+      <thead><tr><th>Module</th><th class="right">OK</th><th class="right">Alertes</th><th>Max</th></tr></thead>
+      <tbody>
+        {% for cat in report.categories %}
+        <tr>
+          <td>{{ cat.label }}</td>
+          {% if cat.skipped and cat.passed + cat.failed == 0 %}
+          <td class="right hint" colspan="3">non exécuté</td>
+          {% else %}
+          <td class="right">{{ cat.passed }}</td>
+          <td class="right">{{ cat.failed }}</td>
+          <td>{% if cat.worst %}<span class="tag tag-{{ cat.worst }}">{{ severities.LABELS[cat.worst] }}</span>{% else %}<span class="tag tag-pass">OK</span>{% endif %}</td>
+          {% endif %}
+        </tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  </section>
+</div>
+
+<section class="card">
+  <div class="tabs no-print" role="tablist">
+    <button type="button" role="tab" class="tab active" data-tab="alertes" aria-selected="true">Alertes <span class="count">{{ counts.problems }}</span></button>
+    <button type="button" role="tab" class="tab" data-tab="ok" aria-selected="false">Contrôles OK <span class="count">{{ counts.passed }}</span></button>
+    <button type="button" role="tab" class="tab" data-tab="infos" aria-selected="false">Infos techniques</button>
+    <button type="button" role="tab" class="tab" data-tab="entetes" aria-selected="false">En-têtes HTTP <span class="count">{{ info.headers|length }}</span></button>
+  </div>
+
+  <div class="tab-panel" data-panel="alertes">
+    <h2 class="print-only">Alertes</h2>
+    {% if report.skipped %}
+    <div class="alert alert-info">
+      Modules non exécutés :
+      {% for s in report.skipped %}{{ s.label }} ({{ s.reason }}){{ ', ' if not loop.last }}{% endfor %}.
+    </div>
+    {% endif %}
+
+    {% if report.findings %}
+    <div class="toolbar no-print">
+      <label>Gravité :
+        <select class="select" data-filter>
+          <option value="all">Toutes ({{ counts.problems }})</option>
+          {% for sev in severities.ALL %}{% if counts[sev] %}<option value="{{ sev }}">{{ severities.LABELS[sev] }} ({{ counts[sev] }})</option>{% endif %}{% endfor %}
+        </select>
+      </label>
+      <button type="button" class="link-btn" data-toggle-all>Tout déplier</button>
+    </div>
+
+    <div class="alerts-list">
+      {% for f in report.findings %}
+      <details class="finding" data-severity="{{ f.severity }}">
+        <summary>
+          <span class="tag tag-{{ f.severity }}">{{ f.severity_label }}</span>
+          <span class="finding-title">{{ f.title }}</span>
+          <span class="finding-module">{{ f.category_label }}</span>
+        </summary>
+        <div class="finding-body">
+          <p>{{ f.description }}</p>
+          {% if f.impact %}<p><b>Risque :</b> {{ f.impact }}</p>{% endif %}
+          {% if f.recommendation %}<p><b>Solution :</b> {{ f.recommendation }}</p>{% endif %}
+          {% if f.evidence %}
+          <div class="block-title">Preuve</div>
+          <pre class="code">{{ f.evidence }}</pre>
+          {% endif %}
+          {% if f.fix %}
+          <div class="block-title">Exemple de correction <button type="button" class="link-btn no-print" data-copy>copier</button></div>
+          <pre class="code">{{ f.fix }}</pre>
+          {% endif %}
+          <div class="finding-refs">
+            {% if f.owasp %}<span class="tag tag-owasp">{{ f.owasp }}</span>{% endif %}
+            {% for ref in f.references %}<a href="{{ ref }}" target="_blank" rel="noopener noreferrer">{{ ref|replace('https://', '')|truncate(55, True, '...') }}</a>{% endfor %}
+          </div>
+        </div>
+      </details>
+      {% endfor %}
+    </div>
+    <p class="empty" data-empty hidden>Aucune alerte pour cette gravité.</p>
+    {% else %}
+    <p class="empty">Aucune alerte. Attention, ça ne veut pas dire que le site n'a aucune faille : le scan ne teste pas les pages protégées par un login.</p>
+    {% endif %}
+  </div>
+
+  <div class="tab-panel" data-panel="ok">
+    <h2 class="print-only">Contrôles OK</h2>
+    <table class="table table-sm">
+      <thead><tr><th>Contrôle</th><th>Module</th><th>Détail</th></tr></thead>
+      <tbody>
+        {% for p in report.passed %}
+        <tr><td><span class="ok-icon" aria-hidden="true"></span>{{ p.title }}</td><td class="nowrap">{{ p.category_label }}</td><td class="hint">{{ p.description }}</td></tr>
+        {% else %}
+        <tr><td colspan="3" class="empty">Aucun contrôle réussi.</td></tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  </div>
+
+  <div class="tab-panel" data-panel="infos">
+    <h2 class="print-only">Infos techniques</h2>
+    <div class="info-grid">
+      <div class="info-box">
+        <h3>Serveur</h3>
+        <dl class="kv">
+          <dt>Code HTTP</dt><dd>{{ info.status }}</dd>
+          <dt>Temps de réponse</dt><dd>{{ info.response_time_ms }} ms</dd>
+          <dt>Certificat vérifié</dt><dd>{{ 'oui' if info.tls_verified and report.target.final_url.startswith('https') else 'non' }}</dd>
+          {% if info.allowed_methods %}<dt>Méthodes (OPTIONS)</dt><dd class="mono">{{ info.allowed_methods|join(', ') }}</dd>{% endif %}
+          {% for r in info.redirects %}<dt>Redirection {{ loop.index }}</dt><dd class="mono">{{ r.status }} {{ r.from }}</dd>{% endfor %}
+        </dl>
+      </div>
+
+      {% if info.tls %}
+      <div class="info-box">
+        <h3>Certificat TLS</h3>
+        <dl class="kv">
+          {% if info.tls.subject %}<dt>Sujet</dt><dd class="mono">{{ info.tls.subject }}</dd>{% endif %}
+          {% if info.tls.issuer %}<dt>Émetteur</dt><dd>{{ info.tls.issuer }}</dd>{% endif %}
+          {% if info.tls.not_after %}<dt>Expire le</dt><dd>{{ info.tls.not_after|date_fr }} ({{ info.tls.days_left }} j)</dd>{% endif %}
+          {% if info.tls.protocol %}<dt>Protocole</dt><dd class="mono">{{ info.tls.protocol }}</dd>{% endif %}
+          {% if info.tls.cipher %}<dt>Chiffrement</dt><dd class="mono">{{ info.tls.cipher }}</dd>{% endif %}
+        </dl>
+      </div>
+      {% endif %}
+
+      <div class="info-box">
+        <h3>Technologies détectées</h3>
+        {% if info.technologies %}
+        <table class="table table-sm">
+          {% for t in info.technologies %}<tr><td><b>{{ t.name }}</b></td><td class="hint">{{ t.source }}</td></tr>{% endfor %}
+        </table>
+        {% else %}<p class="hint">Rien de détecté.</p>{% endif %}
+      </div>
+
+      {% if info.cookies %}
+      <div class="info-box">
+        <h3>Cookies</h3>
+        <table class="table table-sm">
+          <thead><tr><th>Nom</th><th>Secure</th><th>HttpOnly</th><th>SameSite</th></tr></thead>
+          {% for c in info.cookies %}
+          <tr><td class="mono">{{ c.name }}</td><td>{{ 'oui' if c.secure else 'non' }}</td><td>{{ 'oui' if c.httponly else 'non' }}</td><td>{{ c.samesite }}</td></tr>
+          {% endfor %}
+        </table>
+      </div>
+      {% endif %}
+    </div>
+  </div>
+
+  <div class="tab-panel" data-panel="entetes">
+    <h2 class="print-only">En-têtes HTTP</h2>
+    <table class="table table-sm headers">
+      {% for name, value in info.headers %}
+      <tr {% if name|lower in info.security_headers %}class="row-hl"{% endif %}><td class="mono nowrap">{{ name }}</td><td class="mono break">{{ value }}</td></tr>
+      {% endfor %}
+    </table>
+    <p class="hint pad">En bleu : en-têtes de sécurité.</p>
+  </div>
+</section>
+
+<p class="note">Scan automatique et passif. Certaines alertes sont à vérifier à la main, et un scan sans alerte ne garantit pas que le site est sécurisé.</p>
+{% endblock %}

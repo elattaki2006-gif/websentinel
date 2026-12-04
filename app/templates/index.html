@@ -1,0 +1,76 @@
+{% extends "base.html" %}
+{% block title %}Tableau de bord - WebSentinel{% endblock %}
+{% block page_title %}Tableau de bord{% endblock %}
+{% block content %}
+
+<div class="grid grid-main">
+  <section class="card">
+    <div class="card-head"><h2>Nouveau scan</h2></div>
+    <div class="card-body">
+      <form method="post" action="{{ url_for('main.start_scan') }}" novalidate data-scan-form>
+        <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+
+        <label class="label" for="url">URL du site</label>
+        <div class="input-row">
+          <input class="input{% if error %} input-error{% endif %}" id="url" name="url" type="text" inputmode="url"
+                 autocomplete="url" spellcheck="false" placeholder="ex : https://monsite.ma" value="{{ url }}"
+                 maxlength="2048" required {% if error %}aria-invalid="true" aria-describedby="scan-error"{% endif %}>
+          <button type="submit" class="btn btn-primary" data-submit>Lancer le scan</button>
+        </div>
+        {% if error %}<div class="alert alert-error" id="scan-error" role="alert">{{ error }}</div>{% endif %}
+
+        <div class="options">
+          <span class="label">Type de scan</span>
+          <label class="radio"><input type="radio" name="profile" value="full" {% if profile != 'quick' %}checked{% endif %}> Complet <span class="hint">(tous les modules)</span></label>
+          <label class="radio"><input type="radio" name="profile" value="quick" {% if profile == 'quick' %}checked{% endif %}> Rapide <span class="hint">(page d'accueil seulement)</span></label>
+        </div>
+
+        <label class="checkbox">
+          <input type="checkbox" name="consent" required>
+          Je confirme être propriétaire du site ou avoir une autorisation pour le scanner.
+        </label>
+      </form>
+      <p class="note">Le scan est passif : aucune attaque n'est envoyée au site (pas d'injection, pas de brute force).</p>
+    </div>
+  </section>
+
+  <section class="card">
+    <div class="card-head"><h2>Modules de scan</h2></div>
+    <ul class="module-list">
+      <li><span class="module-dot"></span>HTTPS / certificat TLS</li>
+      <li><span class="module-dot"></span>En-têtes de sécurité</li>
+      <li><span class="module-dot"></span>Cookies</li>
+      <li><span class="module-dot"></span>Fuites d'informations</li>
+      <li><span class="module-dot"></span>Code de la page (JS, formulaires)</li>
+      <li><span class="module-dot module-full"></span>CORS</li>
+      <li><span class="module-dot module-full"></span>Méthodes HTTP</li>
+      <li><span class="module-dot module-full"></span>Fichiers sensibles (.git, .env...)</li>
+      <li><span class="module-dot module-full"></span>DNS (SPF, DMARC, CAA)</li>
+    </ul>
+    <p class="card-foot"><span class="module-dot"></span> rapide et complet &nbsp; <span class="module-dot module-full"></span> complet uniquement</p>
+  </section>
+</div>
+
+<div class="stats-row">
+  <div class="stat"><span class="stat-label">Scans effectués</span><span class="stat-value">{{ stats.total }}</span></div>
+  <div class="stat"><span class="stat-label">Sites analysés</span><span class="stat-value">{{ stats.hosts }}</span></div>
+  <div class="stat"><span class="stat-label">Score moyen</span><span class="stat-value">{{ stats.average if stats.average is not none else '-' }}<small>/100</small></span></div>
+  <div class="stat">
+    <span class="stat-label">Dernière note</span>
+    {% set last = (recent|selectattr('status', 'equalto', 'done')|list|first) if recent else none %}
+    <span class="stat-value">{% if last %}<span class="grade-box grade-box-sm {{ last.grade|grade_class }}">{{ last.grade }}</span>{% else %}-{% endif %}</span>
+  </div>
+</div>
+
+<section class="card">
+  <div class="card-head">
+    <h2>Derniers scans</h2>
+    {% if recent %}<a href="{{ url_for('main.history') }}">Voir tout</a>{% endif %}
+  </div>
+  {% if recent %}
+    {% include "_scan_table.html" %}
+  {% else %}
+    <p class="empty">Aucun scan pour l'instant.</p>
+  {% endif %}
+</section>
+{% endblock %}

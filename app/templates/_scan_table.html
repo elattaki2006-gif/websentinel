@@ -1,0 +1,42 @@
+<div class="table-wrap">
+  <table class="table" {% if searchable %}data-search-table{% endif %}>
+    <thead>
+      <tr>
+        <th>Note</th>
+        <th>URL</th>
+        <th>Date</th>
+        <th>Type</th>
+        <th class="right">Alertes</th>
+        <th class="right">Critiques</th>
+        {% if with_actions %}<th></th>{% endif %}
+      </tr>
+    </thead>
+    <tbody>
+      {% for scan in (scans if scans is defined else recent) %}
+      <tr>
+        <td>
+          {% if scan.status == 'done' %}<span class="grade-box grade-box-sm {{ scan.grade|grade_class }}">{{ scan.grade }}</span>
+          {% elif scan.status == 'running' %}<span class="tag tag-blue">en cours</span>
+          {% else %}<span class="tag tag-red">échec</span>{% endif %}
+        </td>
+        <td class="url">
+          <a href="{{ url_for('main.report', scan_id=scan.id) if scan.status == 'done' else url_for('main.progress', scan_id=scan.id) }}">{{ scan.url }}</a>
+          {% if scan.status == 'error' %}<div class="hint">{{ scan.error }}</div>{% endif %}
+        </td>
+        <td class="nowrap">{{ scan.created_at|date_fr }}</td>
+        <td>{{ 'Complet' if scan.profile == 'full' else 'Rapide' }}</td>
+        <td class="right">{{ scan.problems if scan.status == 'done' else '-' }}</td>
+        <td class="right">{% if scan.status == 'done' %}{% if scan.critical %}<span class="text-red">{{ scan.critical }}</span>{% else %}0{% endif %}{% else %}-{% endif %}</td>
+        {% if with_actions %}
+        <td class="right">
+          <form method="post" action="{{ url_for('main.delete_scan', scan_id=scan.id) }}" class="inline">
+            <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+            <button type="submit" class="link-btn link-danger">Supprimer</button>
+          </form>
+        </td>
+        {% endif %}
+      </tr>
+      {% endfor %}
+    </tbody>
+  </table>
+</div>

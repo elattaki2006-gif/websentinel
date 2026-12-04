@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{% block title %}WebSentinel{% endblock %}</title>
+  <link rel="icon" href="{{ url_for('static', filename='img/favicon.svg') }}" type="image/svg+xml">
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+  <script src="{{ url_for('static', filename='js/app.js') }}" defer></script>
+</head>
+<body>
+{% set endpoint = request.endpoint or '' %}
+<div class="layout">
+  <aside class="sidebar">
+    <a class="logo" href="{{ url_for('main.index') }}">
+      <img src="{{ url_for('static', filename='img/logo.svg') }}" alt="" width="30" height="30">
+      <span class="logo-name">WebSentinel</span>
+      <span class="logo-version">v1.0</span>
+    </a>
+
+    <nav class="menu">
+      <a href="{{ url_for('main.index') }}" class="menu-item{% if endpoint in ('main.index', 'main.start_scan') %} active{% endif %}">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="7" height="9" rx="1"/><rect x="14" y="3" width="7" height="5" rx="1"/><rect x="14" y="12" width="7" height="9" rx="1"/><rect x="3" y="16" width="7" height="5" rx="1"/></svg>
+        Tableau de bord
+      </a>
+      <a href="{{ url_for('main.history') }}" class="menu-item{% if endpoint in ('main.history', 'main.report', 'main.progress') %} active{% endif %}">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>
+        Historique
+      </a>
+      <a href="{{ url_for('main.methodology') }}" class="menu-item{% if endpoint == 'main.methodology' %} active{% endif %}">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 4h10l4 4v12H5z"/><path d="M9 12h6M9 16h6"/></svg>
+        Documentation
+      </a>
+    </nav>
+
+    <div class="sidebar-foot">
+      Projet de licence (cybersécurité)<br>
+      Anass Elattaki<br>
+      FST Marrakech, 2026
+    </div>
+  </aside>
+
+  <div class="main">
+    <header class="topbar">
+      <div class="topbar-title">{% block page_title %}{% endblock %}</div>
+      {% if allow_private %}
+      <span class="tag tag-warn" title="Les adresses locales (127.0.0.1, 192.168.x.x) sont autorisées">Mode local</span>
+      {% endif %}
+    </header>
+
+    <main class="content" id="contenu">
+      {% with messages = get_flashed_messages() %}
+        {% for message in messages %}<div class="alert alert-ok" role="status">{{ message }}</div>{% endfor %}
+      {% endwith %}
+      {% block content %}{% endblock %}
+    </main>
+  </div>
+</div>
+</body>
+</html>

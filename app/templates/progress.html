@@ -1,0 +1,56 @@
+{% extends "base.html" %}
+{% block title %}Scan en cours - WebSentinel{% endblock %}
+{% block page_title %}Scan en cours{% endblock %}
+{% block content %}
+<div data-progress data-status-url="{{ url_for('main.api_status', scan_id=scan.id) }}" data-status="{{ scan.status }}">
+
+  <section class="card">
+    <div class="card-body">
+      <div class="scan-target">
+        <span class="url-big">{{ scan.url }}</span>
+        <span class="hint">lancé le {{ scan.created_at|date_fr }}, scan {{ 'complet' if scan.profile == 'full' else 'rapide' }}</span>
+      </div>
+
+      <div class="alert alert-error" data-error {% if scan.status != 'error' %}hidden{% endif %} role="alert">
+        <strong>Le scan a échoué.</strong> <span data-error-message>{{ scan.error or '' }}</span>
+        <a href="{{ url_for('main.index', url=scan.url) }}">Réessayer</a>
+      </div>
+
+      {% if scan.status == 'running' %}
+      <div class="progress" role="progressbar" aria-label="Avancement du scan" aria-valuemin="0" aria-valuemax="100"
+           aria-valuenow="{{ state.percent if state else 0 }}" data-bar-wrap>
+        <span class="progress-bar" data-bar data-width="{{ state.percent if state else 0 }}"></span>
+      </div>
+      <div class="progress-text"><span data-percent>{{ state.percent if state else 0 }} %</span></div>
+      {% endif %}
+    </div>
+  </section>
+
+  {% if scan.status == 'running' %}
+  <div class="grid grid-half">
+    <section class="card">
+      <div class="card-head"><h2>Modules</h2></div>
+      <table class="table" data-steps>
+        <thead><tr><th>Module</th><th>Statut</th><th class="right">Résultat</th></tr></thead>
+        <tbody>
+          {% for step in (state.steps if state else []) %}
+          <tr data-step="{{ step.id }}">
+            <td>{{ step.label }}</td>
+            <td><span class="status status-{{ step.status }}" data-status-label>{{ {'pending': 'En attente', 'running': 'En cours', 'done': 'Terminé', 'skipped': 'Ignoré', 'error': 'Erreur'}[step.status] }}</span></td>
+            <td class="right hint" data-count></td>
+          </tr>
+          {% endfor %}
+        </tbody>
+      </table>
+    </section>
+
+    <section class="card">
+      <div class="card-head"><h2>Logs</h2></div>
+      <pre class="logs" data-log>{% for line in (state.log if state else []) %}[{{ line.time }}] {{ line.message }}
+{% endfor %}</pre>
+    </section>
+  </div>
+  <noscript><p class="note">JavaScript est désactivé : rechargez la page pour voir l'avancement.</p></noscript>
+  {% endif %}
+</div>
+{% endblock %}

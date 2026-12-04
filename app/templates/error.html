@@ -1,0 +1,17 @@
+{% extends "base.html" %}
+{% block title %}Erreur {{ code }} - WebSentinel{% endblock %}
+{% block page_title %}Erreur {{ code }}{% endblock %}
+{% block content %}
+<section class="card">
+  <div class="card-body text">
+    <h2>{{ title }}</h2>
+    <p>
+      {% if message %}{{ message }}
+      {% elif code == 404 %}Cette page ou ce rapport n'existe pas (il a peut-être été supprimé de l'historique).
+      {% else %}Une erreur est survenue côté serveur. Le détail est dans les logs du serveur.
+      {% endif %}
+    </p>
+    <a class="btn btn-primary" href="{{ url_for('main.index') }}">Retour au tableau de bord</a>
+  </div>
+</section>
+{% endblock %}

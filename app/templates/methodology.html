@@ -1,0 +1,85 @@
+{% extends "base.html" %}
+{% block title %}Documentation - WebSentinel{% endblock %}
+{% block page_title %}Documentation{% endblock %}
+{% block content %}
+
+<section class="card">
+  <div class="card-head"><h2>Principe</h2></div>
+  <div class="card-body text">
+    <p>WebSentinel fait la partie « reconnaissance » d'un test d'intrusion : il regarde ce que le serveur montre de lui-même (en-têtes, certificat, cookies, fichiers accessibles...) sans essayer d'exploiter quoi que ce soit. Chaque alerte est classée selon l'OWASP Top 10 2021 et vient avec une solution.</p>
+    <p>Le scan rapide ne regarde que la page d'accueil. Le scan complet ajoute CORS, méthodes HTTP, recherche de fichiers sensibles et DNS (environ 50 requêtes au total).</p>
+  </div>
+</section>
+
+<section class="card">
+  <div class="card-head"><h2>Liste des tests</h2></div>
+  <table class="table table-sm">
+    <thead><tr><th>Module</th><th>Test</th><th>Gravité possible</th></tr></thead>
+    <tbody>
+      {% for cat in catalog %}
+        {% for test, level in cat["items"] %}
+        <tr>
+          {% if loop.first %}<td rowspan="{{ cat['items']|length }}" class="module-cell"><b>{{ cat.label }}</b></td>{% endif %}
+          <td>{{ test }}</td>
+          <td class="nowrap">{{ level }}</td>
+        </tr>
+        {% endfor %}
+      {% endfor %}
+    </tbody>
+  </table>
+</section>
+
+<div class="grid grid-half">
+  <section class="card">
+    <div class="card-head"><h2>Calcul du score</h2></div>
+    <div class="card-body text">
+      <p>On part de 100 points et on enlève des points pour chaque alerte :</p>
+      <table class="table table-sm">
+        {% for sev in severities.ALL %}
+        <tr><td><span class="tag tag-{{ sev }}">{{ severities.LABELS[sev] }}</span></td><td class="right">-{{ penalties[sev] }}</td></tr>
+        {% endfor %}
+      </table>
+      <p class="pad-top">Ensuite la note est plafonnée : avec une alerte critique on ne peut pas avoir mieux que D, avec une alerte élevée pas mieux que B, et avec une alerte moyenne pas mieux que A. Sinon un site avec un .env exposé pourrait quand même avoir une bonne note.</p>
+    </div>
+  </section>
+
+  <section class="card">
+    <div class="card-head"><h2>Barème</h2></div>
+    <table class="table table-sm">
+      <thead><tr><th>Note</th><th class="right">Score min.</th><th>Niveau</th></tr></thead>
+      {% for threshold, grade, label in grades %}
+      <tr><td><span class="grade-box grade-box-sm {{ grade|grade_class }}">{{ grade }}</span></td><td class="right">{{ threshold }}</td><td>{{ label }}</td></tr>
+      {% endfor %}
+    </table>
+  </section>
+</div>
+
+<section class="card">
+  <div class="card-head"><h2>Sécurité de l'outil</h2></div>
+  <div class="card-body text">
+    <p>Un scanner en ligne peut lui-même être attaqué, donc j'ai ajouté plusieurs protections :</p>
+    <ul>
+      <li>Protection SSRF : l'adresse est résolue avant le scan et refusée si elle pointe vers une IP privée ou locale (127.0.0.1, 10.x, 192.168.x, 169.254.169.254...). La vérification est refaite à chaque redirection.</li>
+      <li>CSP stricte : aucun script inline, aucune ressource externe.</li>
+      <li>Jeton CSRF sur tous les formulaires.</li>
+      <li>Limite de 5 scans par minute et par IP.</li>
+      <li>Requêtes SQL paramétrées.</li>
+      <li>Les valeurs des cookies ne sont pas enregistrées et les secrets trouvés sont masqués dans les rapports.</li>
+      <li>Les rapports ont un identifiant aléatoire (UUID) pour ne pas pouvoir être devinés.</li>
+    </ul>
+  </div>
+</section>
+
+<section class="card">
+  <div class="card-head"><h2>Limites</h2></div>
+  <div class="card-body text">
+    <ul>
+      <li>Une seule page est analysée, pas de crawl du site ni de pages après connexion.</li>
+      <li>Pas de tests actifs (injection SQL, XSS, brute force) : il faut un audit manuel pour ça.</li>
+      <li>La détection des bibliothèques JS se base sur les noms de fichiers et les commentaires de version.</li>
+      <li>Le DNS rebinding n'est pas complètement bloqué (l'IP peut changer entre la vérification et la requête).</li>
+      <li>Certaines alertes (CSRF, pages admin) sont des indices à confirmer à la main.</li>
+    </ul>
+  </div>
+</section>
+{% endblock %}
