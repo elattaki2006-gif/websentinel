@@ -35,7 +35,9 @@ from run import QuietServerHandler  # noqa: E402
 OUT = os.path.join(ROOT, "docs")
 REPO_URL = "https://github.com/elattaki2006-gif/websentinel"
 DEMO_URL = "https://127.0.0.1:8443"
-GENERATED = ["index.html", "scan.html", "historique.html", "documentation.html", "scan-replay.json", "static"]
+# docs/index.html et ses fichiers (static/css/site.css, static/js/site.js, static/img/*.jpg)
+# forment la page de presentation, ecrite a la main : le script ne les touche pas
+GENERATED = ["tableau-de-bord.html", "scan.html", "historique.html", "documentation.html", "scan-replay.json"]
 
 
 def serve(app, port, ssl=False, handler=None):
@@ -55,6 +57,25 @@ def scan(url, profile, record=False):
 
     report = ScanEngine(allow_private=True, timeout=5, progress=on_event).run(url, profile)
     return report, events
+
+
+def write_landing_data(replay, report):
+    """Donnees du scan reel utilisees par la page de presentation (docs/static/js/data.js)."""
+    keep = ("severity", "severity_label", "title", "category_label", "description", "impact", "recommendation", "evidence")
+    data = {
+        "replay": replay,
+        "report": {
+            "url": report["target"]["final_url"],
+            "score": report["score"],
+            "counts": report["counts"],
+            "duration": report["duration"],
+            "findings": [{k: f.get(k, "") for k in keep} for f in report["findings"]],
+        },
+    }
+    os.makedirs(os.path.join(OUT, "static", "js"), exist_ok=True)
+    with open(os.path.join(OUT, "static", "js", "data.js"), "w", encoding="utf-8") as fh:
+        fh.write("// genere par scripts/build_demo.py, ne pas modifier a la main\n")
+        fh.write("window.WS_DATA = " + json.dumps(data, ensure_ascii=False) + ";\n")
 
 
 def main():
@@ -115,7 +136,7 @@ def main():
             if path.startswith("/static/"):
                 new = url[1:]
             elif path == "/":
-                new = "index.html"
+                new = "tableau-de-bord.html"
             elif path == "/historique":
                 new = "historique.html"
             elif path == "/methodologie":
@@ -132,7 +153,7 @@ def main():
 
         return re.sub(r'\b(href|src|action|data-status-url)="(/[^"]*)"', fix, html)
 
-    pages = {"/": "index.html", "/historique": "historique.html", "/methodologie": "documentation.html"}
+    pages = {"/": "tableau-de-bord.html", "/historique": "historique.html", "/methodologie": "documentation.html"}
     for scan_id, slug in scans.items():
         pages[f"/rapport/{scan_id}"] = f"rapport-{slug}.html"
 
@@ -168,7 +189,8 @@ def main():
     with open(os.path.join(OUT, "scan-replay.json"), "w", encoding="utf-8") as fh:
         json.dump(replay, fh, ensure_ascii=False)
 
-    shutil.copytree(os.path.join(ROOT, "app", "static"), os.path.join(OUT, "static"))
+    shutil.copytree(os.path.join(ROOT, "app", "static"), os.path.join(OUT, "static"), dirs_exist_ok=True)
+    write_landing_data(replay, main_report)
     with open(os.path.join(OUT, ".nojekyll"), "w") as fh:
         fh.write("pas de traitement Jekyll : le site est deja en HTML\n")
     shutil.rmtree(tmp, ignore_errors=True)
