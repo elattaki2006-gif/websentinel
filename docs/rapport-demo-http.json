@@ -10,9 +10,9 @@
     ]
   },
   "profile": "quick",
-  "started_at": "2026-12-04T10:57:32+00:00",
-  "finished_at": "2026-12-04T10:57:32+00:00",
-  "duration": 0.01,
+  "started_at": "2026-12-10T19:41:50+00:00",
+  "finished_at": "2026-12-10T19:41:50+00:00",
+  "duration": 0.03,
   "score": {
     "value": 0,
     "grade": "F",
@@ -231,7 +231,7 @@
       "description": "La page inexistante affiche une trace d'erreur Python.",
       "impact": "Les traces d'erreur révèlent chemins de fichiers, requêtes SQL, versions et parfois des secrets. Une console de débogage active permet d'exécuter du code.",
       "recommendation": "Désactiver le mode debug en production et afficher une page d'erreur générique ; journaliser les détails côté serveur uniquement.",
-      "evidence": "http://127.0.0.1:8081/websentinel-ad3aa6cf17 (HTTP 404)\n... html> Internal error Traceback (most recent call last): File \"/var/www/atlas/app.py\", line 42, in handle product = db.execute(\"SELECT * FROM products WHERE slug = '%s'\" % slug) sqlite3.OperationalError: no such tabl ...",
+      "evidence": "http://127.0.0.1:8081/websentinel-c4af4fd448 (HTTP 404)\n... html> Internal error Traceback (most recent call last): File \"/var/www/atlas/app.py\", line 42, in handle product = db.execute(\"SELECT * FROM products WHERE slug = '%s'\" % slug) sqlite3.OperationalError: no such tabl ...",
       "fix": "# Django\nDEBUG = False\n\n# Flask\napp.run(debug=False)\n\n# PHP (php.ini)\ndisplay_errors = Off\nlog_errors = On",
       "owasp": "A05:2021 Security Misconfiguration",
       "references": [
@@ -480,7 +480,7 @@
   "skipped": [],
   "info": {
     "status": 200,
-    "response_time_ms": 6,
+    "response_time_ms": 20,
     "tls_verified": true,
     "redirects": [],
     "headers": [
@@ -490,7 +490,7 @@
       ],
       [
         "Date",
-        "Fri, 04 Dec 2026 10:57:32 GMT"
+        "Thu, 10 Dec 2026 19:41:50 GMT"
       ],
       [
         "Content-Type",

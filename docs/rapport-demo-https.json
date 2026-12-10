@@ -10,9 +10,9 @@
     ]
   },
   "profile": "full",
-  "started_at": "2026-12-04T10:57:34+00:00",
-  "finished_at": "2026-12-04T10:57:39+00:00",
-  "duration": 5.16,
+  "started_at": "2026-12-10T19:41:52+00:00",
+  "finished_at": "2026-12-10T19:41:57+00:00",
+  "duration": 5.25,
   "score": {
     "value": 0,
     "grade": "F",
@@ -354,7 +354,7 @@
       "description": "La page inexistante affiche une trace d'erreur Python.",
       "impact": "Les traces d'erreur révèlent chemins de fichiers, requêtes SQL, versions et parfois des secrets. Une console de débogage active permet d'exécuter du code.",
       "recommendation": "Désactiver le mode debug en production et afficher une page d'erreur générique ; journaliser les détails côté serveur uniquement.",
-      "evidence": "https://127.0.0.1:8443/websentinel-0b9db9962a (HTTP 404)\n... html> Internal error Traceback (most recent call last): File \"/var/www/atlas/app.py\", line 42, in handle product = db.execute(\"SELECT * FROM products WHERE slug = '%s'\" % slug) sqlite3.OperationalError: no such tabl ...",
+      "evidence": "https://127.0.0.1:8443/websentinel-6db56b0cba (HTTP 404)\n... html> Internal error Traceback (most recent call last): File \"/var/www/atlas/app.py\", line 42, in handle product = db.execute(\"SELECT * FROM products WHERE slug = '%s'\" % slug) sqlite3.OperationalError: no such tabl ...",
       "fix": "# Django\nDEBUG = False\n\n# Flask\napp.run(debug=False)\n\n# PHP (php.ini)\ndisplay_errors = Off\nlog_errors = On",
       "owasp": "A05:2021 Security Misconfiguration",
       "references": [
@@ -804,7 +804,7 @@
   ],
   "info": {
     "status": 200,
-    "response_time_ms": 459,
+    "response_time_ms": 464,
     "tls_verified": false,
     "redirects": [],
     "headers": [
@@ -814,7 +814,7 @@
       ],
       [
         "Date",
-        "Fri, 04 Dec 2026 10:57:34 GMT"
+        "Thu, 10 Dec 2026 19:41:53 GMT"
       ],
       [
         "Content-Type",
@@ -854,8 +854,8 @@
       "cipher": "TLS_AES_256_GCM_SHA384",
       "subject": "*",
       "issuer": "Dummy Certificate",
-      "not_before": "2026-12-04T10:57:31+00:00",
-      "not_after": "2027-12-04T10:57:31+00:00",
+      "not_before": "2026-12-10T19:41:49+00:00",
+      "not_after": "2027-12-10T19:41:49+00:00",
       "days_left": 364,
       "self_signed": true,
       "legacy_protocols": []

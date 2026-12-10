@@ -10,9 +10,9 @@
     ]
   },
   "profile": "full",
-  "started_at": "2026-12-04T10:57:33+00:00",
-  "finished_at": "2026-12-04T10:57:33+00:00",
-  "duration": 0.11,
+  "started_at": "2026-12-10T19:41:51+00:00",
+  "finished_at": "2026-12-10T19:41:51+00:00",
+  "duration": 0.18,
   "score": {
     "value": 85,
     "grade": "B",
@@ -440,7 +440,7 @@
   ],
   "info": {
     "status": 200,
-    "response_time_ms": 14,
+    "response_time_ms": 30,
     "tls_verified": true,
     "redirects": [],
     "headers": [
@@ -450,7 +450,7 @@
       ],
       [
         "Date",
-        "Fri, 04 Dec 2026 10:57:33 GMT"
+        "Thu, 10 Dec 2026 19:41:51 GMT"
       ],
       [
         "Content-Type",
@@ -490,7 +490,7 @@
       ],
       [
         "Set-Cookie",
-        "ws_session=eyJfY3NyZiI6ImVNMlEzSFNBaWpZWXF6NXZuNll0eXVoOGN6MG82RE9ad041dlNjeXlKVFUifQ.axKcnQ.xAR-6XX5z2X8E34A9xJhwT08NZg; HttpOnly; Path=/; SameSite=Lax"
+        "ws_session=eyJfY3NyZiI6IlYxamZTRXRTVzF0M2xHMjRTNE1mbDd3RUp5MU1HYVVOY09LdUJsaVhfbjAifQ.axsAfw.uUh1bIQBmweldoTwk4MKsbgMov0; HttpOnly; Path=/; SameSite=Lax"
       ],
       [
         "Connection",

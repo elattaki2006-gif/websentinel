@@ -13,14 +13,14 @@
 
 <div class="layout">
   <aside class="sidebar">
-    <a class="logo" href="index.html">
+    <a class="logo" href="tableau-de-bord.html">
       <img src="static/img/logo.svg" alt="" width="30" height="30">
       <span class="logo-name">WebSentinel</span>
       <span class="logo-version">v1.0</span>
     </a>
 
     <nav class="menu">
-      <a href="index.html" class="menu-item">
+      <a href="tableau-de-bord.html" class="menu-item">
         <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="7" height="9" rx="1"/><rect x="14" y="3" width="7" height="5" rx="1"/><rect x="14" y="12" width="7" height="9" rx="1"/><rect x="3" y="16" width="7" height="5" rx="1"/></svg>
         Tableau de bord
       </a>
@@ -52,6 +52,7 @@
     <div class="demo-banner">
       Version de démo hébergée sur GitHub Pages : les rapports viennent de vrais scans, mais le scanner a besoin
       d'un serveur Python pour tourner. Pour l'utiliser sur un vrai site, voir le <a href="https://github.com/elattaki2006-gif/websentinel">code source</a>.
+      <a href="index.html" class="demo-back">Retour à la présentation</a>
     </div>
     
 
@@ -66,7 +67,7 @@
     <div>
       <div class="url-big">http://127.0.0.1:8081/</div>
       <div class="meta">
-        <span>Date : <b>04/12/2026 à 10:57</b></span>
+        <span>Date : <b>10/12/2026 à 19:41</b></span>
         <span>Durée : <b>0,0 s</b></span>
         <span>Type : <b>rapide</b></span>
         <span>IP : <b class="mono">127.0.0.1</b></span>
@@ -75,7 +76,7 @@
     <div class="actions no-print">
       <a class="btn" href="rapport-demo-http.json">Export JSON</a>
       <button type="button" class="btn" data-print>Imprimer / PDF</button>
-      <a class="btn btn-primary" href="index.html">Relancer</a>
+      <a class="btn btn-primary" href="tableau-de-bord.html">Relancer</a>
     </div>
   </div>
 </section>
@@ -446,7 +447,7 @@ session.cookie_samesite = &#34;Lax&#34;</pre>
           <p><b>Solution :</b> Désactiver le mode debug en production et afficher une page d&#39;erreur générique ; journaliser les détails côté serveur uniquement.</p>
           
           <div class="block-title">Preuve</div>
-          <pre class="code">http://127.0.0.1:8081/websentinel-ad3aa6cf17 (HTTP 404)
+          <pre class="code">http://127.0.0.1:8081/websentinel-c4af4fd448 (HTTP 404)
 ... html&gt; Internal error Traceback (most recent call last): File &#34;/var/www/atlas/app.py&#34;, line 42, in handle product = db.execute(&#34;SELECT * FROM products WHERE slug = &#39;%s&#39;&#34; % slug) sqlite3.OperationalError: no such tabl ...</pre>
           
           
@@ -837,7 +838,7 @@ add_header Referrer-Policy &#34;strict-origin-when-cross-origin&#34; always;</pr
         <h3>Serveur</h3>
         <dl class="kv">
           <dt>Code HTTP</dt><dd>200</dd>
-          <dt>Temps de réponse</dt><dd>6 ms</dd>
+          <dt>Temps de réponse</dt><dd>20 ms</dd>
           <dt>Certificat vérifié</dt><dd>non</dd>
           
           
@@ -877,7 +878,7 @@ add_header Referrer-Policy &#34;strict-origin-when-cross-origin&#34; always;</pr
       
       <tr ><td class="mono nowrap">Server</td><td class="mono break">Apache/2.4.29 (Ubuntu)</td></tr>
       
-      <tr ><td class="mono nowrap">Date</td><td class="mono break">Fri, 04 Dec 2026 10:57:32 GMT</td></tr>
+      <tr ><td class="mono nowrap">Date</td><td class="mono break">Thu, 10 Dec 2026 19:41:50 GMT</td></tr>
       
       <tr ><td class="mono nowrap">Content-Type</td><td class="mono break">text/html; charset=utf-8</td></tr>
       
