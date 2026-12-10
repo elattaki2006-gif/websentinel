@@ -6,7 +6,7 @@ L'idée : on donne l'URL d'un site et l'outil cherche les problèmes de sécurit
 
 Le scan est **passif** : l'outil ne fait aucune attaque (pas d'injection SQL, pas de brute force), il lit seulement ce que le serveur renvoie.
 
-Démo : [elattaki2006-gif.github.io/websentinel](https://elattaki2006-gif.github.io/websentinel/)
+Site : [elattaki2006-gif.github.io/websentinel](https://elattaki2006-gif.github.io/websentinel/) (page de présentation + démo)
 
 La démo est une version statique : les rapports viennent de vrais scans du site vulnérable fourni dans `demo/`, mais pour scanner un autre site il faut installer le projet (voir plus bas).
 
@@ -152,7 +152,9 @@ GitHub Pages ne peut pas faire tourner du Python, donc la démo en ligne est une
 python scripts/build_demo.py
 ```
 
-Le script lance le site vulnérable et WebSentinel en local, fait de vrais scans, puis enregistre les pages dans `docs/`. Le bouton « Lancer le scan » de la démo rejoue le scan enregistré. GitHub Pages publie le dossier `docs/` de la branche `main`.
+Le script lance le site vulnérable et WebSentinel en local, fait de vrais scans, puis enregistre les pages dans `docs/` (`tableau-de-bord.html`, rapports, historique...). Le bouton « Lancer le scan » de la démo rejoue le scan enregistré. GitHub Pages publie le dossier `docs/` de la branche `main`.
+
+La page d'accueil du site (`docs/index.html`, avec `site.css`, `site.js` et les captures dans `docs/static/`) est la page de présentation : elle est écrite à la main et n'est pas modifiée par le script.
 
 ## Tests
 
